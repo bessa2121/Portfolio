@@ -519,31 +519,49 @@
       </div>
     </div>
 
-    <form action="https://formsubmit.co/dxrktavares3@gmail.com" method="POST" class="contact-form">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_subject" value="Nova mensagem do seu Portfólio">
-      <input type="hidden" name="_template" value="box">
-      <input type="hidden" name="_next" value="https://portfolio-flax-five-31.vercel.app/obrigado.html">
-      <input type="text"   name="_honey" style="display:none">
+    <!-- FORMULÁRIO — EmailJS -->
+    <form id="contact-form" class="contact-form" novalidate>
 
       <div class="form-row">
         <div class="form-group">
           <label for="nome">Nome</label>
-          <input id="nome" type="text" name="Nome" placeholder="Seu nome" required>
+          <input id="nome" type="text" name="from_name" placeholder="Seu nome" required>
         </div>
         <div class="form-group">
           <label for="email">E-mail</label>
-          <input id="email" type="email" name="Email" placeholder="Seu e-mail" required>
+          <input id="email" type="email" name="from_email" placeholder="Seu e-mail" required>
         </div>
       </div>
+
       <div class="form-group">
         <label for="msg">Mensagem</label>
-        <textarea id="msg" name="Mensagem" rows="5" placeholder="Sua mensagem..." required></textarea>
+        <textarea id="msg" name="message" rows="5" placeholder="Sua mensagem..." required></textarea>
       </div>
-      <button type="submit" class="btn btn-primary" style="align-self:flex-start">
-        Enviar mensagem
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+
+      <!-- Estado do botão muda durante envio -->
+      <button type="submit" id="form-btn" class="btn btn-primary" style="align-self:flex-start">
+        <span id="btn-text">Enviar mensagem</span>
+        <svg id="btn-icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        <!-- Spinner (oculto por padrão) -->
+        <svg id="btn-icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             style="display:none; animation: spin 0.8s linear infinite;">
+          <circle cx="12" cy="12" r="10" stroke-dasharray="60" stroke-dashoffset="20"/>
+        </svg>
       </button>
+
+      <!-- Feedback de sucesso / erro -->
+      <p id="form-feedback" style="
+        display: none;
+        margin-top: 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        border-radius: 8px;
+        padding: 0.65rem 1rem;
+      "></p>
+
     </form>
   </div>
 </section>
@@ -559,6 +577,9 @@
     <a href="https://github.com/bessa2121" target="_blank" rel="noopener">Davi Tavares</a>
   </p>
 </footer>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <!-- ── SCRIPTS ────────────────────────────────────────────── -->
 <script src="assets/js/scripts.js"></script>
