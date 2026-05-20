@@ -1,4 +1,5 @@
 /* curriculo.css — estilos exclusivos da página de currículo */
+/* Paleta: Carvão + Ouro Elegante + Marfim — inspirada na foto P&B */
 
 /* ── Page ── */
 .cv-page {
@@ -7,6 +8,18 @@
   padding: 8rem 2rem 4rem;
   position: relative;
   z-index: 1;
+}
+
+/* Ambient light dourado no topo */
+.cv-page::before {
+  content: '';
+  position: fixed;
+  top: -80px; left: 50%;
+  transform: translateX(-50%);
+  width: 500px; height: 350px;
+  background: radial-gradient(ellipse, rgba(200,169,110,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* ── Print button bar ── */
@@ -38,12 +51,29 @@
   border: 1px solid var(--border);
   border-radius: 20px;
   overflow: hidden;
+  position: relative;
+}
+
+/* Linha dourada no topo do card — assinatura de elegância */
+.cv-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--blue) 25%,
+    #DFC28F 50%,
+    var(--blue) 75%,
+    transparent 100%
+  );
+  z-index: 1;
 }
 
 /* ── CV Header ── */
 .cv-header {
   padding: 2.5rem 3rem;
-  background: linear-gradient(135deg, var(--bg3) 0%, var(--bg2) 100%);
+  background: linear-gradient(135deg, var(--bg3) 0%, var(--bg2) 70%, rgba(200,169,110,0.02) 100%);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: flex-start;
@@ -51,35 +81,45 @@
   position: relative;
   overflow: hidden;
 }
+
+/* decoração circular de fundo */
 .cv-header::before {
   content: '';
   position: absolute;
-  top: -40px; right: -40px;
-  width: 200px; height: 200px;
+  top: -50px; right: -50px;
+  width: 220px; height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(88,166,255,0.08), transparent 70%);
+  border: 1px solid var(--border);
   pointer-events: none;
 }
 .cv-header::after {
   content: '';
   position: absolute;
-  bottom: -60px; right: 120px;
+  bottom: -80px; right: 80px;
   width: 180px; height: 180px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(163,113,247,0.06), transparent 70%);
+  background: radial-gradient(circle, rgba(200,169,110,0.04), transparent 70%);
   pointer-events: none;
 }
 
+/* ── Foto com moldura dourada ── */
 .cv-photo {
   width: 100px; height: 100px;
-  border-radius: 16px;
+  border-radius: 14px;
   object-fit: cover;
-  object-position: top;
-  border: 2px solid rgba(88,166,255,0.3);
+  object-position: top center;
+  border: 2px solid rgba(200,169,110,0.35);
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  filter: contrast(1.03) brightness(0.95);
+  box-shadow:
+    0 0 0 4px rgba(200,169,110,0.06),
+    0 8px 32px rgba(0,0,0,0.4);
 }
 
-.cv-header-info { flex: 1; }
+.cv-header-info { flex: 1; position: relative; z-index: 1; }
+
 .cv-name {
   font-size: 2rem;
   font-weight: 900;
@@ -88,16 +128,17 @@
   line-height: 1;
   margin-bottom: 0.3rem;
 }
+
 .cv-role {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  background: linear-gradient(90deg, var(--blue), var(--purple));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: 0.78rem;
+  color: var(--blue);
   margin-bottom: 0.75rem;
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
 }
+
 .cv-contact-row {
   display: flex;
   flex-wrap: wrap;
@@ -125,14 +166,15 @@
 
 .cv-section-title {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--blue);
   margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  opacity: 0.85;
 }
 .cv-section-title::after {
   content: '';
@@ -148,7 +190,7 @@
   line-height: 1.8;
   max-width: 680px;
 }
-.cv-about strong { color: var(--fg); }
+.cv-about strong { color: var(--fg); font-weight: 600; }
 
 /* ── Skills grid ── */
 .cv-skills-grid {
@@ -163,7 +205,7 @@
   padding: 0.5rem 0.85rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--fg2);
+  color: var(--fg3);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -171,11 +213,11 @@
 }
 .cv-skill:hover {
   background: var(--bg4);
-  border-color: var(--border2);
-  color: var(--fg);
+  border-color: rgba(200,169,110,0.18);
+  color: var(--fg2);
 }
 .cv-skill-dot {
-  width: 6px; height: 6px;
+  width: 5px; height: 5px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -183,8 +225,8 @@
 .dot-spring { background: var(--spring); }
 .dot-react  { background: var(--react);  }
 .dot-mysql  { background: var(--mysql);  }
-.dot-blue   { background: var(--blue);   }
-.dot-purple { background: var(--purple); }
+.dot-blue   { background: var(--purple); }
+.dot-purple { background: #9B81C2;       }
 .dot-gray   { background: var(--fg3);    }
 
 /* ── Experience / Education items ── */
@@ -199,6 +241,18 @@
 }
 .cv-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
+/* Acento dourado ao hover */
+.cv-item::before {
+  content: '';
+  position: absolute;
+  left: -3rem; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--blue), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cv-item:hover::before { opacity: 0.5; }
+
 .cv-item-period {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -208,13 +262,14 @@
 }
 .cv-item-period .cv-badge {
   display: inline-block;
-  background: rgba(88,166,255,0.1);
+  background: rgba(200,169,110,0.10);
   color: var(--blue);
-  border: 1px solid rgba(88,166,255,0.2);
+  border: 1px solid rgba(200,169,110,0.22);
   border-radius: 100px;
   padding: 0.15rem 0.6rem;
   font-size: 0.62rem;
   margin-top: 0.4rem;
+  letter-spacing: 0.05em;
 }
 
 .cv-item-title {
@@ -229,14 +284,25 @@
   font-size: 0.72rem;
   color: var(--purple);
   margin-bottom: 0.5rem;
+  opacity: 0.75;
 }
 .cv-item-desc {
   font-size: 0.82rem;
-  color: var(--fg2);
+  color: var(--fg3);
   line-height: 1.7;
   margin-bottom: 0.6rem;
 }
 .cv-item-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+/* ── Project tags — herdados do styles.css ── */
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  border-radius: 4px;
+  padding: 0.18rem 0.5rem;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+}
 
 /* ── Trophy item ── */
 .cv-item.trophy .cv-item-title::before {
@@ -247,16 +313,20 @@
 @media print {
   body { background: #fff !important; }
   #cursor-glow, #bg-canvas, header, .nav-mobile,
-  .cv-topbar-print { display: none !important; }
+  .cv-topbar-print, .cv-topbar-back { display: none !important; }
   .cv-page { padding: 1rem; }
   .cv-card { border: none; box-shadow: none; }
-  .cv-header { background: #f5f5f5; }
-  .cv-name    { color: #0a0a12; }
-  .cv-about, .cv-item-desc { color: #333; }
-  .cv-section-title { color: #58A6FF; }
-  .cv-item-period { color: #666; }
-  .cv-item-company { color: #A371F7; }
-  .cv-item-title { color: #0a0a12; }
+  .cv-card::before { display: none; }
+  .cv-header { background: #f9f7f4 !important; border-bottom: 1px solid #e0d8cc; }
+  .cv-name    { color: #1a1916; }
+  .cv-role    { color: #8A6D3B; }
+  .cv-about, .cv-item-desc { color: #444; }
+  .cv-section-title { color: #8A6D3B; }
+  .cv-item-period { color: #888; }
+  .cv-item-company { color: #777; }
+  .cv-item-title { color: #1a1916; }
+  .cv-skill { background: #f5f3f0; border-color: #ddd; color: #555; }
+  .cv-photo { border-color: #c8a96e; }
 }
 
 /* ── Responsive ── */
@@ -265,5 +335,6 @@
   .cv-header { padding: 1.75rem 1.5rem; flex-direction: column; }
   .cv-body   { padding: 1.75rem 1.5rem; }
   .cv-item   { grid-template-columns: 1fr; gap: 0.5rem; }
-  .cv-item-period { color: var(--purple); }
+  .cv-item-period { color: var(--blue); }
+  .cv-item::before { display: none; }
 }
