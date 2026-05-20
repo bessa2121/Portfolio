@@ -214,3 +214,109 @@ window.addEventListener('resize', () => {
       body.style.maxHeight = body.scrollHeight + "px";
     });
 });
+
+/* ── Contact Form (EmailJS) ───────────────────────── */
+(function initContactForm() {
+  const form = document.getElementById('contact-form');
+
+  // Se não existir form ou EmailJS não carregou
+  if (!form || typeof emailjs === 'undefined') return;
+
+  // ──────────────────────────────────────────────────
+  const EMAILJS_PUBLIC_KEY  = '2j5JLBxZSMwZxVmEb';
+  const EMAILJS_SERVICE_ID  = 'service_fbegiab';
+  const EMAILJS_TEMPLATE_ID = 'template_aaonlab';
+  // ──────────────────────────────────────────────────
+
+  // Inicializa EmailJS
+  emailjs.init({
+    publicKey: EMAILJS_PUBLIC_KEY
+  });
+
+  // Submit do formulário
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const btn      = document.getElementById('form-btn');
+    const btnText  = document.getElementById('btn-text');
+    const iconSend = document.getElementById('btn-icon-send');
+    const iconSpin = document.getElementById('btn-icon-spin');
+    const feedback = document.getElementById('form-feedback');
+
+    // Estado: enviando
+    if (btn) btn.disabled = true;
+
+    if (btnText) {
+      btnText.textContent = 'Enviando...';
+    }
+
+    if (iconSend) {
+      iconSend.style.display = 'none';
+    }
+
+    if (iconSpin) {
+      iconSpin.style.display = 'inline-flex';
+    }
+
+    if (feedback) {
+      feedback.style.display = 'none';
+    }
+
+    try {
+      // Envia o formulário
+      await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        this
+      );
+
+      // Sucesso
+      if (btnText) {
+        btnText.textContent = 'Mensagem enviada!';
+      }
+
+      if (iconSpin) {
+        iconSpin.style.display = 'none';
+      }
+
+      // Limpa form
+      this.reset();
+
+      // Redireciona
+      setTimeout(() => {
+        window.location.href = 'obrigado.html';
+      }, 1500);
+
+    } catch (err) {
+      console.error('EmailJS error:', err);
+
+      // Estado de erro
+      if (iconSpin) {
+        iconSpin.style.display = 'none';
+      }
+
+      if (iconSend) {
+        iconSend.style.display = 'inline-flex';
+      }
+
+      if (btn) {
+        btn.disabled = false;
+      }
+
+      if (btnText) {
+        btnText.textContent = 'Enviar mensagem';
+      }
+
+      if (feedback) {
+        feedback.style.display = 'block';
+        feedback.style.background =
+          'rgba(232,130,90,0.10)';
+        feedback.style.border =
+          '1px solid rgba(232,130,90,0.25)';
+        feedback.style.color = '#E8825A';
+        feedback.textContent =
+          '✗ Erro ao enviar. Tente pelo e-mail: dxrktavares3@gmail.com';
+      }
+    }
+  });
+})();
