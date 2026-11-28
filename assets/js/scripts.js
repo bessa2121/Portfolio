@@ -60,21 +60,8 @@
     window.addEventListener('resize', update);
   }
 
-  /* Grade de fundo acesa sob o mouse */
-  if (fine && !reduce) {
-    let raf = 0;
-    window.addEventListener('pointermove', e => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        root.style.setProperty('--px', e.clientX + 'px');
-        root.style.setProperty('--py', e.clientY + 'px');
-      });
-    }, { passive: true });
-  }
-
   /* Entrada ao rolar */
-  const revealSel = '.sec-head, .featured, .card, .stats li, .layer, .about-text, .tl-block, .tl li, .contact-grid > *, .pj-more';
+  const revealSel = '.sec-head, .featured, .card, .plate, .layer, .about-text, .tl-block, .tl li, .contact-grid > *, .pj-more';
   const targets = document.querySelectorAll(revealSel);
   const isos = document.querySelectorAll('.iso');
   if (!reduce && 'IntersectionObserver' in window) {
@@ -110,35 +97,6 @@
       entries.forEach(e => { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } });
     }, { threshold: 0.6 });
     counters.forEach(el => { el.textContent = '0'; cio.observe(el); });
-  }
-
-  /* Brilho que acompanha o ponteiro nos cartões */
-  if (fine && !reduce) {
-    document.querySelectorAll('.spot').forEach(el => {
-      const glow = document.createElement('span');
-      glow.className = 'spot-glow';
-      glow.setAttribute('aria-hidden', 'true');
-      el.insertBefore(glow, el.firstChild);
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-  }
-
-  /* Inclinação 3D da captura em destaque */
-  if (fine && !reduce) {
-    document.querySelectorAll('.shot').forEach(shot => {
-      const inner = shot.querySelector('.shot-inner');
-      shot.addEventListener('pointermove', e => {
-        const r = shot.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        inner.style.transform = 'rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg)';
-      });
-      shot.addEventListener('pointerleave', () => { inner.style.transform = ''; });
-    });
   }
 
   /* Linha do tempo que se preenche ao rolar */

@@ -1,7 +1,7 @@
 # Portfólio — Davi Tavares
 
 Portfólio pessoal em HTML, CSS e JavaScript puros (sem build, sem frameworks).
-Foco: **Java · Spring Boot · MySQL · React**.
+Foco: **Java · Spring Boot · PostgreSQL · React**.
 
 ## Estrutura
 
@@ -26,9 +26,10 @@ Foco: **Java · Spring Boot · MySQL · React**.
 ## Design
 
 - Tema **escuro por padrão** (grafite), com tema claro opcional pelo botão do cabeçalho.
-- Hero ocupa a tela inteira, com diagrama de arquitetura animado (radar, fios com pacotes de dados e blocos interativos), letreiro de tecnologias com ícones, números com contagem e cartões de projeto com brilho que segue o mouse.
-- Stack com pilha 3D que se monta ao rolar e camadas que reagem ao hover; linha do tempo que se preenche ao rolar.
-- Detalhes: foto P&B com "lente" azul, hora de São Paulo ao vivo, grade de fundo que acende sob o mouse, dourado só para conquistas, paleta de comandos (Ctrl/⌘ + K).
+- Linguagem visual única, herdada da stack: placas com grade técnica, brilho azul, marcas de corte nos cantos e mono para rótulos.
+- Hero ocupa a tela inteira, com diagrama de arquitetura animado (radar, fios com pacotes de dados e blocos interativos).
+- Placa de skills (ícones coloridos) e placa de números com contagem, ambas com luz percorrendo a borda; projeto em destaque com grade, cartões em camadas empilhadas, stack com pilha 3D que se monta ao rolar e linha do tempo que se preenche.
+- Interações pontuais: foto P&B com "lente" azul, blocos do diagrama, camadas da stack e paleta de comandos (Ctrl/⌘ + K).
 - Tudo desliga com "reduzir movimento" ativo no sistema. A largura se adapta de notebooks a monitores de 1920px+.
 - Fontes: Geist (texto e títulos) e Geist Mono (dados e etiquetas).
 - Cores em variáveis CSS no topo de `styles.css`; a cor de destaque é só `--accent`.
