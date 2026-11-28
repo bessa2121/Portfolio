@@ -1,322 +1,340 @@
 /* ============================================================
    scripts.js — Portfólio Davi Tavares
+   Tema claro/escuro, link ativo no menu e formulário (EmailJS)
    ============================================================ */
 
-/* ── Cursor glow ─────────────────────────────────────────── */
-(function initCursorGlow() {
-  const glow = document.getElementById('cursor-glow');
-  if (!glow) return;
-  let mx = window.innerWidth / 2;
-  let my = window.innerHeight / 2;
-  let cx = mx, cy = my;
-
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-
-  function animGlow() {
-    cx += (mx - cx) * 0.08;
-    cy += (my - cy) * 0.08;
-    glow.style.left = cx + 'px';
-    glow.style.top  = cy + 'px';
-    requestAnimationFrame(animGlow);
-  }
-  animGlow();
+/* ── Tema ─────────────────────────────────────────────────── */
+(function initTheme() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* modo privado */ }
+  });
 })();
 
-/* ── Animated canvas background ─────────────────────────── */
-(function initCanvas() {
-  const canvas = document.getElementById('bg-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W, H;
+/* ── Link ativo no menu conforme a rolagem ────────────────── */
+(function initActiveNav() {
+  const links = document.querySelectorAll('[data-nav]');
+  const sections = Array.from(links)
+    .map(l => document.getElementById(l.dataset.nav))
+    .filter(Boolean);
+  if (!sections.length || !('IntersectionObserver' in window)) return;
 
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
+  const setActive = id => links.forEach(l =>
+    l.setAttribute('aria-current', l.dataset.nav === id ? 'true' : 'false'));
 
-  const COLORS = [
-    'rgba(88,166,255,',
-    'rgba(163,113,247,',
-    'rgba(88,166,255,',
-    'rgba(163,113,247,',
-    'rgba(97,218,251,',
-  ];
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '-35% 0px -60% 0px' });
 
-  const particles = Array.from({ length: 65 }, () => ({
-    x:     Math.random() * 1920,
-    y:     Math.random() * 1080,
-    r:     Math.random() * 1.4 + 0.3,
-    vx:    (Math.random() - 0.5) * 0.12,
-    vy:    (Math.random() - 0.5) * 0.12,
-    color: COLORS[Math.floor(Math.random() * COLORS.length)],
-    alpha: Math.random() * 0.35 + 0.08,
-  }));
+  sections.forEach(s => observer.observe(s));
 
-  function drawFrame() {
-    ctx.clearRect(0, 0, W, H);
-
-    // Draw connections first
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx   = particles[i].x - particles[j].x;
-        const dy   = particles[i].y - particles[j].y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 130) {
-          const op = 0.045 * (1 - dist / 130);
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(88,166,255,${op})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Draw particles
-    particles.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.color + p.alpha + ')';
-      ctx.fill();
-    });
-
-    requestAnimationFrame(drawFrame);
-  }
-  drawFrame();
-})();
-
-/* ── Header scroll effect ─────────────────────────────────── */
-(function initHeader() {
-  const header = document.getElementById('header');
-  if (!header) return;
+  // topo da página: nenhum item ativo
   window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 50);
+    if (window.scrollY < 200) setActive(null);
   }, { passive: true });
 })();
 
-/* ── Reveal on scroll ────────────────────────────────────── */
-(function initReveal() {
-  const els = document.querySelectorAll('.reveal');
-  if (!els.length) return;
+/* ── Efeitos (respeitam "reduzir movimento") ──────────────── */
+(function initEffects() {
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const root = document.documentElement;
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 75);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  els.forEach(el => observer.observe(el));
-})();
-
-/* ── Active nav on scroll ────────────────────────────────── */
-(function initActiveNav() {
-  const sections = document.querySelectorAll('main[id], section[id]');
-  const navLinks = document.querySelectorAll('[data-nav]');
-  if (!sections.length || !navLinks.length) return;
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navLinks.forEach(l => {
-          l.classList.toggle('active', l.dataset.nav === id);
-        });
-      }
-    });
-  }, { threshold: 0.35 });
-
-  sections.forEach(s => observer.observe(s));
-})();
-
-/* ── Typed text effect (hero subtitle) ─────────────────────── */
-(function initTyped() {
-  const el = document.getElementById('hero-typed');
-  if (!el) return;
-  const texts = [
-    '// Back-end Developer',
-    '// Java & Spring Boot',
-    '// Microsserviços & REST',
-    '// São Paulo, SP',
-  ];
-  let ti = 0, ci = 0, deleting = false;
-  const speed = { type: 60, delete: 35, pause: 1800 };
-
-  function tick() {
-    const current = texts[ti];
-    if (!deleting) {
-      el.textContent = current.slice(0, ++ci);
-      if (ci === current.length) {
-        deleting = true;
-        setTimeout(tick, speed.pause);
-        return;
-      }
-    } else {
-      el.textContent = current.slice(0, --ci);
-      if (ci === 0) {
-        deleting = false;
-        ti = (ti + 1) % texts.length;
-      }
-    }
-    setTimeout(tick, deleting ? speed.delete : speed.type);
+  /* Barra de progresso de leitura */
+  const header = document.querySelector('.site-header');
+  if (header && !reduce) {
+    const bar = document.createElement('div');
+    bar.className = 'progress';
+    bar.setAttribute('aria-hidden', 'true');
+    header.appendChild(bar);
+    const update = () => {
+      const max = root.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
   }
-  tick();
+
+  /* Grade de fundo acesa sob o mouse */
+  if (fine && !reduce) {
+    let raf = 0;
+    window.addEventListener('pointermove', e => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        root.style.setProperty('--px', e.clientX + 'px');
+        root.style.setProperty('--py', e.clientY + 'px');
+      });
+    }, { passive: true });
+  }
+
+  /* Entrada ao rolar */
+  const revealSel = '.sec-head, .featured, .card, .stats li, .layer, .about-text, .tl-block, .tl li, .contact-grid > *, .pj-more';
+  const targets = document.querySelectorAll(revealSel);
+  const isos = document.querySelectorAll('.iso');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(el => {
+      const sibs = Array.from(el.parentElement.children);
+      el.style.setProperty('--d', Math.min(sibs.indexOf(el), 5) * 90 + 'ms');
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+    isos.forEach(el => io.observe(el));
+  } else {
+    isos.forEach(el => el.classList.add('in'));
+  }
+
+  /* Contadores */
+  const counters = document.querySelectorAll('[data-count]');
+  if (counters.length && !reduce && 'IntersectionObserver' in window) {
+    const run = el => {
+      const end = parseInt(el.dataset.count, 10), dur = 1400, t0 = performance.now();
+      const step = now => {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach(el => { el.textContent = '0'; cio.observe(el); });
+  }
+
+  /* Brilho que acompanha o ponteiro nos cartões */
+  if (fine && !reduce) {
+    document.querySelectorAll('.spot').forEach(el => {
+      const glow = document.createElement('span');
+      glow.className = 'spot-glow';
+      glow.setAttribute('aria-hidden', 'true');
+      el.insertBefore(glow, el.firstChild);
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* Inclinação 3D da captura em destaque */
+  if (fine && !reduce) {
+    document.querySelectorAll('.shot').forEach(shot => {
+      const inner = shot.querySelector('.shot-inner');
+      shot.addEventListener('pointermove', e => {
+        const r = shot.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        inner.style.transform = 'rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg)';
+      });
+      shot.addEventListener('pointerleave', () => { inner.style.transform = ''; });
+    });
+  }
+
+  /* Linha do tempo que se preenche ao rolar */
+  const tls = Array.from(document.querySelectorAll('.tl'));
+  if (tls.length) {
+    let ticking = false;
+    const fill = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      tls.forEach(tl => {
+        const r = tl.getBoundingClientRect();
+        const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.7 - r.top) / r.height));
+        tl.style.setProperty('--fill', p.toFixed(3));
+      });
+    };
+    fill();
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fill); } }, { passive: true });
+    window.addEventListener('resize', fill);
+  }
 })();
 
-function toggleAccordion(btn) {
-  const item = btn.closest('.accordion-item');
-  const body = item.querySelector('.accordion-body');
-  const isOpen = item.classList.contains('open');
+/* ── Relógio de São Paulo (status do hero) ────────────────── */
+(function initClock() {
+  const el = document.getElementById('clock');
+  if (!el || !window.Intl) return;
+  const fmt = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+  const tick = () => { el.textContent = 'São Paulo, ' + fmt.format(new Date()); };
+  tick();
+  setInterval(tick, 20000);
+})();
 
-  // fecha todos
-  document.querySelectorAll('.accordion-item').forEach(i => {
-    i.classList.remove('open');
-    const b = i.querySelector('.accordion-body');
-    if (b) {
-      b.style.maxHeight = '0px';
+/* ── Lente azul que segue o mouse na foto ─────────────────── */
+(function initLens() {
+  const photo = document.querySelector('.arch-photo');
+  if (!photo) return;
+  photo.addEventListener('pointermove', e => {
+    const r = photo.getBoundingClientRect();
+    photo.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    photo.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+})();
+
+/* ── Paleta de comandos: Ctrl/⌘ + K ───────────────────────── */
+(function initPalette() {
+  const tools = document.querySelector('.header-tools');
+  if (!tools || typeof HTMLDialogElement === 'undefined') return;
+
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const onHome = !!document.getElementById('projetos');
+  const goto = id => () => { if (onHome) { location.hash = id; } else { location.href = 'index.html#' + id; } };
+  const open = url => () => window.open(url, '_blank', 'noopener');
+
+  const items = [
+    { label: 'Ir para Projetos', hint: 'seção', run: goto('projetos') },
+    { label: 'Ir para Stack', hint: 'seção', run: goto('stack') },
+    { label: 'Ir para Sobre', hint: 'seção', run: goto('sobre') },
+    { label: 'Ir para Contato', hint: 'seção', run: goto('contato') },
+    { label: 'Abrir currículo', hint: 'página', run: () => { location.href = 'curriculo.html'; } },
+    { label: 'Alternar tema claro/escuro', hint: 'tema', run: () => document.getElementById('theme-toggle')?.click() },
+    { label: 'Copiar e-mail', hint: 'dxrktavares3@gmail.com', keep: true, run: function (item, li) {
+        navigator.clipboard?.writeText('dxrktavares3@gmail.com');
+        li.querySelector('small').textContent = 'copiado!';
+        setTimeout(close, 800);
+      } },
+    { label: 'Abrir GitHub', hint: 'link externo', run: open('https://github.com/bessa2121') },
+    { label: 'Abrir LinkedIn', hint: 'link externo', run: open('https://www.linkedin.com/in/davi-tavares-038b472a5/') },
+    { label: 'Abrir Instagram', hint: 'link externo', run: open('https://www.instagram.com/tavaresz.dev/') },
+  ];
+
+  // botão no cabeçalho
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cmdk-btn';
+  btn.setAttribute('aria-label', 'Abrir menu de comandos');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span><kbd>' + (isMac ? '⌘' : 'Ctrl') + ' K</kbd>';
+  tools.insertBefore(btn, tools.firstChild);
+
+  // diálogo
+  const dlg = document.createElement('dialog');
+  dlg.className = 'cmdk';
+  dlg.setAttribute('aria-label', 'Menu de comandos');
+  dlg.innerHTML =
+    '<input class="cmdk-input" type="text" placeholder="Para onde você quer ir?" aria-label="Buscar comando" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmdk-list">' +
+    '<ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>' +
+    '<p class="cmdk-empty" hidden>Nada encontrado.</p>' +
+    '<div class="cmdk-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span></div>';
+  document.body.appendChild(dlg);
+
+  const input = dlg.querySelector('.cmdk-input');
+  const list = dlg.querySelector('.cmdk-list');
+  const empty = dlg.querySelector('.cmdk-empty');
+  let shown = [], sel = 0;
+
+  function close() { dlg.close(); }
+  function render() {
+    const q = input.value.trim().toLowerCase();
+    shown = items.filter(i => i.label.toLowerCase().includes(q));
+    sel = 0;
+    list.innerHTML = '';
+    shown.forEach((it, idx) => {
+      const li = document.createElement('li');
+      li.className = 'cmdk-item'; li.id = 'cmdk-' + idx; li.setAttribute('role', 'option');
+      li.innerHTML = '<span></span><small></small>';
+      li.firstChild.textContent = it.label; li.lastChild.textContent = it.hint;
+      li.addEventListener('click', () => choose(idx));
+      li.addEventListener('pointermove', () => { sel = idx; mark(); });
+      list.appendChild(li);
+    });
+    empty.hidden = shown.length > 0;
+    mark();
+  }
+  function mark() {
+    Array.from(list.children).forEach((li, i) => li.setAttribute('aria-selected', i === sel ? 'true' : 'false'));
+    const cur = list.children[sel];
+    if (cur) { input.setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); }
+  }
+  function choose(idx) {
+    const it = shown[idx]; if (!it) return;
+    if (it.keep) { it.run(it, list.children[idx]); return; }
+    close(); it.run();
+  }
+
+  const openPalette = () => { input.value = ''; render(); dlg.showModal(); input.focus(); };
+  btn.addEventListener('click', openPalette);
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); mark(); }
+    else if (e.key === 'Enter') { e.preventDefault(); choose(sel); }
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      dlg.open ? close() : openPalette();
     }
   });
+})();
 
-  // abre o clicado
-  if (!isOpen) {
-    item.classList.add('open');
-
-    // força reflow pra garantir animação suave
-    body.offsetHeight;
-
-    body.style.maxHeight = body.scrollHeight + "px";
-  }
-}
-
-/* ── Inicialização segura ───────────────────────── */
-function initAccordion() {
-  document.querySelectorAll('.accordion-item.open .accordion-body')
-    .forEach(body => {
-      body.style.maxHeight = body.scrollHeight + "px";
-    });
-}
-
-/* ── Quando a página carrega ───────────────────── */
-window.addEventListener('load', initAccordion);
-
-/* ── Corrige bugs ao redimensionar (muito importante) ───── */
-window.addEventListener('resize', () => {
-  document.querySelectorAll('.accordion-item.open .accordion-body')
-    .forEach(body => {
-      body.style.maxHeight = body.scrollHeight + "px";
-    });
-});
-
-/* ── Contact Form (EmailJS) ───────────────────────── */
+/* ── Formulário de contato (EmailJS) ──────────────────────── */
 (function initContactForm() {
   const form = document.getElementById('contact-form');
+  if (!form) return;
 
-  // Se não existir form ou EmailJS não carregou
-  if (!form || typeof emailjs === 'undefined') return;
-
-  // ──────────────────────────────────────────────────
   const EMAILJS_PUBLIC_KEY  = '2j5JLBxZSMwZxVmEb';
   const EMAILJS_SERVICE_ID  = 'service_fbegiab';
   const EMAILJS_TEMPLATE_ID = 'template_aaonlab';
-  // ──────────────────────────────────────────────────
+  const FALLBACK_MAIL       = 'dxrktavares3@gmail.com';
 
-  // Inicializa EmailJS
-  emailjs.init({
-    publicKey: EMAILJS_PUBLIC_KEY
-  });
+  const btn      = document.getElementById('form-btn');
+  const btnText  = document.getElementById('btn-text');
+  const iconSend = document.getElementById('btn-icon-send');
+  const iconSpin = document.getElementById('btn-icon-spin');
+  const feedback = document.getElementById('form-feedback');
 
-  // Submit do formulário
-  form.addEventListener('submit', async function (e) {
+  const setLoading = on => {
+    btn.disabled = on;
+    btnText.textContent = on ? 'Enviando...' : 'Enviar mensagem';
+    iconSend.hidden = on;
+    iconSpin.hidden = !on;
+  };
+  const say = (type, text) => {
+    feedback.className = 'form-feedback ' + type;
+    feedback.textContent = text;
+  };
+
+  if (typeof emailjs !== 'undefined') emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
+    feedback.className = 'form-feedback';
+    feedback.textContent = '';
 
-    const btn      = document.getElementById('form-btn');
-    const btnText  = document.getElementById('btn-text');
-    const iconSend = document.getElementById('btn-icon-send');
-    const iconSpin = document.getElementById('btn-icon-spin');
-    const feedback = document.getElementById('form-feedback');
+    // campo-isca: robôs preenchem, pessoas não
+    if (form.elements.website && form.elements.website.value) return;
 
-    // Estado: enviando
-    if (btn) btn.disabled = true;
-
-    if (btnText) {
-      btnText.textContent = 'Enviando...';
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
     }
 
-    if (iconSend) {
-      iconSend.style.display = 'none';
+    if (typeof emailjs === 'undefined') {
+      say('err', 'Não consegui enviar agora. Escreva para ' + FALLBACK_MAIL + '.');
+      return;
     }
 
-    if (iconSpin) {
-      iconSpin.style.display = 'inline-flex';
-    }
-
-    if (feedback) {
-      feedback.style.display = 'none';
-    }
-
+    setLoading(true);
     try {
-      // Envia o formulário
-      await emailjs.sendForm(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        this
-      );
-
-      // Sucesso
-      if (btnText) {
-        btnText.textContent = 'Mensagem enviada!';
-      }
-
-      if (iconSpin) {
-        iconSpin.style.display = 'none';
-      }
-
-      // Limpa form
-      this.reset();
-
-      // Redireciona
-      setTimeout(() => {
-        window.location.href = 'obrigado.html';
-      }, 1500);
-
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form);
+      form.reset();
+      say('ok', 'Mensagem enviada. Obrigado pelo contato!');
+      setTimeout(() => { window.location.href = 'obrigado.html'; }, 1200);
     } catch (err) {
       console.error('EmailJS error:', err);
-
-      // Estado de erro
-      if (iconSpin) {
-        iconSpin.style.display = 'none';
-      }
-
-      if (iconSend) {
-        iconSend.style.display = 'inline-flex';
-      }
-
-      if (btn) {
-        btn.disabled = false;
-      }
-
-      if (btnText) {
-        btnText.textContent = 'Enviar mensagem';
-      }
-
-      if (feedback) {
-        feedback.style.display = 'block';
-        feedback.style.background =
-          'rgba(232,130,90,0.10)';
-        feedback.style.border =
-          '1px solid rgba(232,130,90,0.25)';
-        feedback.style.color = '#E8825A';
-        feedback.textContent =
-          '✗ Erro ao enviar. Tente pelo e-mail: dxrktavares3@gmail.com';
-      }
+      say('err', 'Não foi possível enviar. Escreva para ' + FALLBACK_MAIL + '.');
+      setLoading(false);
     }
   });
 })();

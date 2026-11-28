@@ -1,70 +1,44 @@
 # Portfólio — Davi Tavares
 
-Portfólio pessoal refatorado com design premium focado na stack principal:
-**Java · Spring Boot · React · MySQL**
+Portfólio pessoal em HTML, CSS e JavaScript puros (sem build, sem frameworks).
+Foco: **Java · Spring Boot · MySQL · React**.
 
-## Estrutura do projeto
+## Estrutura
 
 ```
-portfolio/
-├── index.html          # Página principal (Home, Stack, Projetos, Sobre, Contato)
-├── curriculo.html      # Currículo completo (imprimível / PDF)
-├── obrigado.html       # Página de confirmação do formulário
+├── index.html          # Home, Projetos, Stack, Sobre e Contato
+├── curriculo.html      # Currículo em duas colunas (imprime em A4 / salva em PDF)
+├── obrigado.html       # Confirmação após enviar o formulário
 ├── favicon.ico
-│
-├── assets/
-│   ├── css/
-│   │   ├── styles.css       # Estilos principais (toda a paleta e componentes)
-│   │   └── curriculo.css    # Estilos exclusivos da página de currículo
-│   │
-│   ├── js/
-│   │   ├── scripts.js       # Scripts principais (canvas, cursor, accordion, reveal)
-│   │   └── curriculo.js     # Scripts da página de currículo (print, reveal)
-│   │
-│   └── images/
-│       ├── perfil_photo.jpg
-│       ├── logo.png
-│       ├── projects/        # Screenshots dos projetos
-│       └── technologies/    # SVGs das tecnologias
+└── assets/
+    ├── css/
+    │   ├── styles.css       # Tokens (cores, fontes), layout e componentes
+    │   └── curriculo.css    # Só o currículo + estilos de impressão
+    ├── js/
+    │   ├── scripts.js       # Tema claro/escuro, menu ativo, formulário (EmailJS)
+    │   └── curriculo.js     # Botão de imprimir
+    └── images/
+        ├── perfil.webp (foto P&B), perfil-sq.webp, logo.png
+        ├── projects/        # Capturas dos projetos (.webp)
+        └── technologies/    # SVGs das tecnologias (não usados no layout atual)
 ```
 
-## Paleta de cores
+## Design
 
-| Variável   | Cor                      | Uso                    |
-|------------|--------------------------|------------------------|
-| `--blue`   | `#58A6FF` — Azul Dev     | Cor principal / accent |
-| `--purple` | `#A371F7` — Roxo Tech    | Cor secundária         |
-| `--java`   | `#F89820`                | Tag / card Java        |
-| `--spring` | `#6DB33F`                | Tag / card Spring Boot |
-| `--react`  | `#61DAFB`                | Tag / card React       |
-| `--mysql`  | `#00A1C9`                | Tag / card MySQL       |
+- Tema **escuro por padrão** (grafite), com tema claro opcional pelo botão do cabeçalho.
+- Hero ocupa a tela inteira, com diagrama de arquitetura animado (radar, fios com pacotes de dados e blocos interativos), letreiro de tecnologias com ícones, números com contagem e cartões de projeto com brilho que segue o mouse.
+- Stack com pilha 3D que se monta ao rolar e camadas que reagem ao hover; linha do tempo que se preenche ao rolar.
+- Detalhes: foto P&B com "lente" azul, hora de São Paulo ao vivo, grade de fundo que acende sob o mouse, dourado só para conquistas, paleta de comandos (Ctrl/⌘ + K).
+- Tudo desliga com "reduzir movimento" ativo no sistema. A largura se adapta de notebooks a monitores de 1920px+.
+- Fontes: Geist (texto e títulos) e Geist Mono (dados e etiquetas).
+- Cores em variáveis CSS no topo de `styles.css`; a cor de destaque é só `--accent`.
 
-## Tecnologias utilizadas
+## Como editar
 
-- **HTML5** semântico
-- **CSS3** puro com Custom Properties (sem frameworks)
-- **JavaScript** vanilla (sem dependências externas)
-- Google Fonts: Outfit + JetBrains Mono
+- **Projetos:** em `index.html`, o primeiro é o destaque (`.featured`); os demais são `<article class="pj">`. Imagens em `assets/images/projects/`.
+- **Formulário:** as chaves do EmailJS ficam no topo do bloco "Formulário" de `scripts.js`.
+- **Currículo:** edite `curriculo.html`; use o botão "Imprimir ou salvar em PDF".
 
-## Como usar
+## Publicar
 
-1. Extraia o `.zip`
-2. Abra `index.html` em qualquer browser
-3. Para deploy: basta hospedar os arquivos em qualquer servidor estático (Vercel, Netlify, GitHub Pages)
-
-## Funcionalidades
-
-- ✅ Fundo animado com partículas e conexões (canvas)
-- ✅ Cursor glow suave
-- ✅ Animações de reveal no scroll (IntersectionObserver)
-- ✅ Hero com texto digitando (typewriter effect)
-- ✅ Cards de stack com hover glow por tecnologia
-- ✅ Acordeão de certificações animado
-- ✅ Formulário funcional via FormSubmit
-- ✅ Responsivo (mobile-first com nav bottom)
-- ✅ Currículo completo imprimível (Ctrl+P ou botão)
-- ✅ Página de obrigado após envio
-
----
-
-Desenvolvido por **Davi Tavares** · São Paulo, SP · 2026
+Hospede a pasta em qualquer servidor estático (GitHub Pages, Vercel, Netlify).
