@@ -28,6 +28,8 @@ Foco: **Java · Spring Boot · PostgreSQL · React**.
 - Tema **escuro por padrão** (grafite), com tema claro opcional pelo botão do cabeçalho.
 - Linguagem visual única, herdada da stack: placas com grade técnica, brilho azul, marcas de corte nos cantos e mono para rótulos.
 - Hero ocupa a tela inteira, com diagrama de arquitetura animado (radar, fios com pacotes de dados e blocos interativos).
+- Peças criativas: visão explodida 3D do StartLine (interface, API e banco), linha do tempo como `git log --graph` (o hackathon é uma branch que se funde) e formulário com painel `POST /contato` que mostra o JSON ao vivo.
+- Objetos 3D em CSS puro: cubo de tecnologias (gira sozinho, arraste para girar), globo wireframe com marcador em São Paulo e chip "DT" sobre placa de circuito com pulsos de dados.
 - Placa de skills (ícones coloridos) e placa de números com contagem, ambas com luz percorrendo a borda; projeto em destaque com grade, cartões em camadas empilhadas, stack com pilha 3D que se monta ao rolar e linha do tempo que se preenche.
 - Interações pontuais: foto P&B com "lente" azul, blocos do diagrama, camadas da stack e paleta de comandos (Ctrl/⌘ + K).
 - Tudo desliga com "reduzir movimento" ativo no sistema. A largura se adapta de notebooks a monitores de 1920px+.

@@ -63,7 +63,7 @@
   /* Entrada ao rolar */
   const revealSel = '.sec-head, .featured, .card, .plate, .layer, .about-text, .tl-block, .tl li, .contact-grid > *, .pj-more';
   const targets = document.querySelectorAll(revealSel);
-  const isos = document.querySelectorAll('.iso');
+  const isos = document.querySelectorAll('.iso, .xview');
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -116,6 +116,39 @@
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fill); } }, { passive: true });
     window.addEventListener('resize', fill);
   }
+})();
+
+/* ── Cubo de tecnologias: gira sozinho, arraste para girar ─── */
+(function initCube() {
+  const stage = document.querySelector('.cube-stage');
+  const cube = stage && stage.querySelector('.cube');
+  if (!cube) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const base = reduce ? 0 : 0.28;
+  let ry = 32, rx = -22, vy = base, dragging = false, lx = 0, ly = 0, raf = 0;
+  const apply = () => { cube.style.setProperty('--rx', rx.toFixed(2) + 'deg'); cube.style.setProperty('--ry', ry.toFixed(2) + 'deg'); };
+  const loop = () => { if (!dragging) { ry += vy; vy += (base - vy) * 0.03; } apply(); raf = requestAnimationFrame(loop); };
+  apply();
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !raf) raf = requestAnimationFrame(loop);
+        if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
+      });
+    }, { threshold: 0.05 }).observe(stage);
+  }
+
+  stage.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; try { stage.setPointerCapture(e.pointerId); } catch (err) {} });
+  stage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    ry += dx * 0.6; vy = dx * 0.6; rx = Math.max(-70, Math.min(70, rx - dy * 0.4));
+    if (reduce || !raf) apply();
+  });
+  const end = () => { dragging = false; };
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
 })();
 
 /* ── Relógio de São Paulo (status do hero) ────────────────── */
@@ -252,6 +285,24 @@
   const iconSpin = document.getElementById('btn-icon-spin');
   const feedback = document.getElementById('form-feedback');
 
+  /* painel "POST /contato" espelha o que está sendo digitado */
+  const rq = { from_name: document.getElementById('rq-nome'), from_email: document.getElementById('rq-email'), message: document.getElementById('rq-msg') };
+  const rqStatus = document.getElementById('req-status');
+  const showField = (el, value, max) => {
+    if (!el) return;
+    const v = value.replace(/\s+/g, ' ').trim();
+    el.textContent = v ? (v.length > max ? v.slice(0, max) + '…' : v) : '…';
+    el.classList.toggle('ph', !v);
+  };
+  const syncReq = () => {
+    showField(rq.from_name, form.elements.from_name.value, 28);
+    showField(rq.from_email, form.elements.from_email.value, 32);
+    showField(rq.message, form.elements.message.value, 54);
+  };
+  const setReq = (text, cls) => { if (rqStatus) { rqStatus.textContent = text; rqStatus.className = cls; } };
+  form.addEventListener('input', () => { syncReq(); setReq('aguardando', 'idle'); });
+  syncReq();
+
   const setLoading = on => {
     btn.disabled = on;
     btnText.textContent = on ? 'Enviando...' : 'Enviar mensagem';
@@ -284,13 +335,16 @@
     }
 
     setLoading(true);
+    setReq('enviando…', 'sending');
     try {
       await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form);
+      setReq('201 Created', 'ok');
       form.reset();
       say('ok', 'Mensagem enviada. Obrigado pelo contato!');
       setTimeout(() => { window.location.href = 'obrigado.html'; }, 1200);
     } catch (err) {
       console.error('EmailJS error:', err);
+      setReq('500 erro', 'err');
       say('err', 'Não foi possível enviar. Escreva para ' + FALLBACK_MAIL + '.');
       setLoading(false);
     }
