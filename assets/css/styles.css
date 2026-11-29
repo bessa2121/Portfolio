@@ -568,37 +568,38 @@ dialog.cmdk::backdrop { background: rgba(4, 5, 8, .62); backdrop-filter: blur(4p
    OBJETOS 3D: cubo de tecnologias, globo, chip
    ============================================================ */
 
-/* ── Cubo de tecnologias (gira sozinho; arraste para girar) ── */
+/* ── Hélice de DNA tech (cada degrau liga duas tecnologias) ─ */
 .skills-plate { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.6fr); align-items: stretch; }
 .skills-plate .skill-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: center; }
-.cube-stage {
-  position: relative; display: grid; place-items: center; min-height: 21rem; padding: 1rem; perspective: 1100px;
-  border-right: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+@property --t { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+.helix-stage {
+  position: relative; display: grid; place-items: center; min-height: 25rem; padding: 1rem; perspective: 1000px; overflow: hidden;
+  border-right: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
 }
-.cube-stage:active { cursor: grabbing; }
-.cube-stage::before { content: ""; position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--glow-a), transparent 65%); }
-.cube-stage::after { content: ""; position: absolute; bottom: 2.6rem; width: 9rem; height: 1.1rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 45%, transparent), transparent); }
-.cube { --s: clamp(8.5rem, 11.5vw, 11rem); position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; transform: rotateX(var(--rx, -22deg)) rotateY(var(--ry, 32deg)); }
-.face {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem;
-  border-radius: 16px; border: 1px solid color-mix(in srgb, var(--c) 65%, var(--line)); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background:
-    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 30%, transparent), transparent 72%),
-    linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-    linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-    color-mix(in srgb, var(--surface) 92%, transparent);
-  box-shadow: inset 0 0 44px -14px var(--c), 0 0 34px -10px var(--c);
+.helix-stage::before { content: ""; position: absolute; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--glow-a), transparent 65%); }
+.helix {
+  --R: clamp(3.8rem, 5vw, 4.9rem); --step: clamp(2.9rem, 4vw, 3.4rem); --tile: clamp(2.7rem, 3.6vw, 3.2rem);
+  position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-9deg) rotateZ(9deg);
+  animation: helixspin 26s linear infinite;
 }
-.face .ico { display: grid; place-items: center; width: 42%; aspect-ratio: 1; }
-.face .ico svg, .face .ico img { width: 100%; height: 100%; }
-.face b { font-family: var(--font-mono); font-size: .8rem; font-weight: 500; color: var(--ink); }
-.f1 { transform: translateZ(calc(var(--s) / 2)); }
-.f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
-.f3 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
-.f4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
-.f5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
-.f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
-.cube-hint { position: absolute; left: 0; right: 0; bottom: .9rem; text-align: center; font-family: var(--font-mono); font-size: .7rem; color: var(--ink3); }
+@keyframes helixspin { to { --t: 360deg; } }
+.helix > * {
+  --th: calc(var(--a) + var(--t)); --y: calc((var(--i) - 3) * var(--step));
+  position: absolute; left: 0; top: 0;
+  transform: translate3d(calc(var(--R) * sin(var(--th))), var(--y), calc(var(--R) * cos(var(--th))));
+  opacity: calc(.5 + .5 * (cos(var(--th)) + 1) / 2);
+}
+.hn .tile {
+  position: absolute; left: calc(var(--tile) / -2); top: calc(var(--tile) / -2); width: var(--tile); height: var(--tile); display: grid; place-items: center;
+  border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c) 65%, var(--line));
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c) 30%, transparent), transparent 72%), color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 0 22px -6px var(--c), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.hn .tile svg, .hn .tile img { width: 56%; height: 56%; }
+.bd { width: .42rem; height: .42rem; margin: -.21rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 75%, #fff); box-shadow: 0 0 8px var(--accent); }
+.rung { width: calc(var(--R) * 2); height: 2px; margin-left: calc(var(--R) * -1); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 80%, transparent) 20%, color-mix(in srgb, var(--accent) 80%, transparent) 80%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent); }
+.helix > .rung { transform: translate3d(0, var(--y), 0) scaleX(sin(var(--th))); opacity: .9; }
+.helix-cap { position: absolute; left: 0; right: 0; bottom: .9rem; text-align: center; font-family: var(--font-mono); font-size: .72rem; color: var(--ink3); }
 
 /* ── Globo wireframe (Sobre) ─────────────────────────────── */
 .globe-wrap { margin-top: 2.5rem; display: grid; justify-items: start; gap: 1rem; }
@@ -657,7 +658,7 @@ dialog.cmdk::backdrop { background: rgba(4, 5, 8, .62); backdrop-filter: blur(4p
 @media (max-width: 1080px) {
   .skill-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .skills-plate { grid-template-columns: 1fr; }
-  .cube-stage { min-height: 18rem; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .helix-stage { min-height: 24rem; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
   .hero { min-height: 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 3.5rem; }
   .arch { justify-self: center; width: min(100%, 30rem); }
@@ -681,7 +682,8 @@ dialog.cmdk::backdrop { background: rgba(4, 5, 8, .62); backdrop-filter: blur(4p
   .social { margin-left: 0; }
   .cards { grid-template-columns: 1fr; }
   .skill-grid, .skills-plate .skill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .5rem; }
-  .cube { --s: 8.5rem; }
+  .helix { --R: 3.3rem; --step: 2.7rem; --tile: 2.5rem; }
+  .helix-stage { min-height: 22rem; }
   .chip-stage { height: 14rem; }
   .skill-grid .ico { width: 3.5rem; height: 3.5rem; border-radius: 14px; }
   .skill-grid b { font-size: .68rem; }

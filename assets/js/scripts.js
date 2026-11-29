@@ -118,39 +118,6 @@
   }
 })();
 
-/* ── Cubo de tecnologias: gira sozinho, arraste para girar ─── */
-(function initCube() {
-  const stage = document.querySelector('.cube-stage');
-  const cube = stage && stage.querySelector('.cube');
-  if (!cube) return;
-  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const base = reduce ? 0 : 0.28;
-  let ry = 32, rx = -22, vy = base, dragging = false, lx = 0, ly = 0, raf = 0;
-  const apply = () => { cube.style.setProperty('--rx', rx.toFixed(2) + 'deg'); cube.style.setProperty('--ry', ry.toFixed(2) + 'deg'); };
-  const loop = () => { if (!dragging) { ry += vy; vy += (base - vy) * 0.03; } apply(); raf = requestAnimationFrame(loop); };
-  apply();
-
-  if (!reduce && 'IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting && !raf) raf = requestAnimationFrame(loop);
-        if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
-      });
-    }, { threshold: 0.05 }).observe(stage);
-  }
-
-  stage.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; try { stage.setPointerCapture(e.pointerId); } catch (err) {} });
-  stage.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
-    ry += dx * 0.6; vy = dx * 0.6; rx = Math.max(-70, Math.min(70, rx - dy * 0.4));
-    if (reduce || !raf) apply();
-  });
-  const end = () => { dragging = false; };
-  stage.addEventListener('pointerup', end);
-  stage.addEventListener('pointercancel', end);
-})();
-
 /* ── Relógio de São Paulo (status do hero) ────────────────── */
 (function initClock() {
   const el = document.getElementById('clock');
