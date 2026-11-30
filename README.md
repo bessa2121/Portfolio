@@ -41,7 +41,3 @@ Foco: **Java · Spring Boot · PostgreSQL · React**.
 - **Projetos:** em `index.html`, o primeiro é o destaque (`.featured`); os demais são `<article class="pj">`. Imagens em `assets/images/projects/`.
 - **Formulário:** as chaves do EmailJS ficam no topo do bloco "Formulário" de `scripts.js`.
 - **Currículo:** edite `curriculo.html`; use o botão "Imprimir ou salvar em PDF".
-
-## Publicar
-
-Hospede a pasta em qualquer servidor estático (GitHub Pages, Vercel, Netlify).
