@@ -61,7 +61,7 @@
   }
 
   /* Entrada ao rolar */
-  const revealSel = '.sec-head, .featured, .card, .plate, .layer, .about-text, .tl-block, .tl li, .contact-grid > *, .pj-more';
+  const revealSel = '.sec-head, .featured, .card, .plate, .layer, .about-text, .tl-block, .tl li, .contact-grid > *, .pj-more, .hk, .tabs, .certs';
   const targets = document.querySelectorAll(revealSel);
   const isos = document.querySelectorAll('.iso, .xview');
   if (!reduce && 'IntersectionObserver' in window) {
@@ -315,5 +315,26 @@
       say('err', 'Não foi possível enviar. Escreva para ' + FALLBACK_MAIL + '.');
       setLoading(false);
     }
+  });
+})();
+
+/* Filtro e ampliação dos certificados */
+(() => {
+  const lb = document.getElementById('lb');
+  if (!lb) return;
+  document.querySelectorAll('.shot').forEach(b => b.onclick = () => {
+    lb.querySelector('img').src = b.dataset.full;
+    lb.querySelector('img').alt = lb.querySelector('p').textContent = b.dataset.title;
+    lb.showModal();
+  });
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t => t.onclick = () => {
+    const apply = () => {
+      tabs.forEach(x => x.setAttribute('aria-pressed', x === t));
+      document.querySelectorAll('.cert').forEach(c => c.hidden = t.dataset.f !== 'all' && c.dataset.cat !== t.dataset.f);
+    };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.startViewTransition && !calm ? document.startViewTransition(apply) : apply();
   });
 })();

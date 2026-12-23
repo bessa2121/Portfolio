@@ -1,17 +1,18 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Davi Tavares | Desenvolvedor Back-end Java</title>
-  <meta name="description" content="Davi Tavares, desenvolvedor back-end em São Paulo. APIs e microsserviços com Java, Spring Boot e PostgreSQL, interfaces em React.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Davi Tavares | Desenvolvedor Back-end Java">
-  <meta property="og:description" content="APIs e microsserviços com Java, Spring Boot e PostgreSQL. 1º lugar no Hackathon Game On de Tecnologia.">
-  <meta property="og:locale" content="pt_BR">
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-  <meta name="theme-color" content="#0B0C0E">
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Davi Tavares | Desenvolvedor Back-end Java</title>
+<meta content="Davi Tavares, desenvolvedor back-end em São Paulo. APIs e microsserviços com Java, Spring Boot e PostgreSQL, interfaces em React." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="Davi Tavares | Desenvolvedor Back-end Java" property="og:title"/>
+<meta content="APIs e microsserviços com Java, Spring Boot e PostgreSQL. Campeão do Camargo Hack e do Game On de Tecnologia." property="og:description"/><meta content="assets/images/og.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/>
+<meta content="pt_BR" property="og:locale"/>
+<link href="favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<meta content="#0B0C0E" name="theme-color"/>
+<script>
     /* tema escuro por padrão; aplica antes de pintar para evitar "flash" */
     (function () {
       var t = null;
@@ -23,353 +24,311 @@
       document.documentElement.classList.add('js');
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/styles.css" rel="stylesheet"/>
 </head>
 <body id="topo">
-
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-
 <header class="site-header">
-  <div class="wrap">
-    <a href="#topo" class="logo" aria-label="Davi Tavares, início">
-      <span class="logo-mark">DT</span>
-      <span class="logo-text">Davi Tavares</span>
-    </a>
-    <div class="header-tools">
-      <nav class="nav" aria-label="Principal">
-        <a href="#projetos" data-nav="projetos">Projetos</a>
-        <a href="#stack" data-nav="stack">Stack</a>
-        <a href="#sobre" data-nav="sobre">Sobre</a>
-        <a href="#contato" data-nav="contato">Contato</a>
-      </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    </div>
-  </div>
+<div class="wrap">
+<a aria-label="Davi Tavares, início" class="logo" href="#topo">
+<span class="logo-mark">DT</span>
+<span class="logo-text">Davi Tavares</span>
+</a>
+<div class="header-tools">
+<nav aria-label="Principal" class="nav">
+<a data-nav="projetos" href="#projetos">Projetos</a>
+<a href="#hackathons">Hackathons</a><a href="certificados.html">Certificados</a><a data-nav="stack" href="#stack">Stack</a>
+<a data-nav="sobre" href="#sobre">Sobre</a>
+<a data-nav="contato" href="#contato">Contato</a>
+</nav>
+<button aria-label="Alternar entre tema claro e escuro" class="theme-toggle" id="theme-toggle" type="button"><svg aria-hidden="true" class="i-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg><svg aria-hidden="true" class="i-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+</div>
+</div>
 </header>
-
 <main id="conteudo">
-
 <!-- ── HERO ─────────────────────────────────────────────── -->
-<section class="hero" aria-labelledby="titulo">
-  <div class="hero-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i></div>
-  <div class="hero-grid">
-    <div>
-      <p class="status"><i aria-hidden="true"></i>Disponível para projetos<span class="clock" id="clock" aria-hidden="true"></span></p>
-      <h1 id="titulo"><span class="ln" style="--l:0"><span>Davi</span></span><span class="ln" style="--l:1"><span>Tavares</span></span></h1>
-      <p class="hero-lead">Cuido da parte que ninguém vê e que faz tudo funcionar: APIs, regras de negócio e dados. Escrevo em <strong>Java e Spring Boot</strong>, guardo no <strong>PostgreSQL</strong> e, quando preciso, monto a tela em <strong>React</strong>.</p>
-      <div class="hero-actions">
-        <a href="#projetos" class="btn btn-primary">Ver projetos</a>
-        <a href="curriculo.html" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Currículo</a>
-        <div class="social">
-          <a href="https://github.com/bessa2121" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-          <a href="https://www.linkedin.com/in/davi-tavares-038b472a5/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="https://www.instagram.com/tavaresz.dev/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="arch" role="group" aria-label="Diagrama: Davi Tavares ao centro, conectado a React, Spring Boot, MySQL e Java. Passe o mouse nos blocos para ver o que faço com cada um.">
-      <div class="radar" aria-hidden="true"><i style="--r:0"></i><i style="--r:1"></i><i style="--r:2"></i></div>
-      <svg class="arch-lines" viewBox="0 0 100 100" aria-hidden="true">
-        <path class="wire w0" pathLength="1" style="--i:0" d="M28 32 H15 V11"/>
-        <path class="wire w1" pathLength="1" style="--i:1" d="M72 32 H85 V11"/>
-        <path class="wire w2" pathLength="1" style="--i:2" d="M28 68 H15 V89"/>
-        <path class="wire w3" pathLength="1" style="--i:3" d="M72 68 H85 V89"/>
-        <circle class="joint" style="--i:0" cx="28" cy="32" r="1"/><circle class="joint" style="--i:0" cx="15" cy="11" r="1"/>
-        <circle class="joint" style="--i:1" cx="72" cy="32" r="1"/><circle class="joint" style="--i:1" cx="85" cy="11" r="1"/>
-        <circle class="joint" style="--i:2" cx="28" cy="68" r="1"/><circle class="joint" style="--i:2" cx="15" cy="89" r="1"/>
-        <circle class="joint" style="--i:3" cx="72" cy="68" r="1"/><circle class="joint" style="--i:3" cx="85" cy="89" r="1"/>
-        <circle class="packet" r=".85" opacity="0"><set attributeName="opacity" to="1" begin="2.40s"/><animateMotion dur="3.4s" begin="2.40s" repeatCount="indefinite" path="M28 32 H15 V11"/></circle>
-        <circle class="packet" r=".85" opacity="0"><set attributeName="opacity" to="1" begin="3.25s"/><animateMotion dur="3.4s" begin="3.25s" repeatCount="indefinite" path="M72 32 H85 V11"/></circle>
-        <circle class="packet" r=".85" opacity="0"><set attributeName="opacity" to="1" begin="4.10s"/><animateMotion dur="3.4s" begin="4.10s" repeatCount="indefinite" path="M28 68 H15 V89"/></circle>
-        <circle class="packet" r=".85" opacity="0"><set attributeName="opacity" to="1" begin="4.95s"/><animateMotion dur="3.4s" begin="4.95s" repeatCount="indefinite" path="M72 68 H85 V89"/></circle>
-      </svg>
-      <figure class="arch-photo">
-        <img src="assets/images/Foto.jpeg" width="900" height="1126" alt="Retrato em preto e branco de Davi Tavares, com a mão no queixo">
-        <figcaption>davi.tavares / back-end</figcaption>
-      </figure>
-      <div class="node n-tl" style="--i:0" tabindex="0"><b><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#61DAFB" stroke-width="1.1"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.9" fill="#61DAFB"/></svg>React</b><span class="a">interface</span><span class="b">Hooks, TypeScript</span></div>
-      <div class="node n-tr" style="--i:1" tabindex="0"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6DB33F"/><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"/></svg>Spring Boot</b><span class="a">API REST</span><span class="b">REST e Security</span></div>
-      <div class="node n-bl" style="--i:2" tabindex="0"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#336791"/><text x="12" y="16.2" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif">Pg</text></svg>PostgreSQL</b><span class="a">dados</span><span class="b">modelagem e SQL</span></div>
-      <div class="node n-br" style="--i:3" tabindex="0"><b><img src="assets/images/technologies/Java.svg" alt="" width="16" height="16" loading="lazy">Java</b><span class="a">núcleo</span><span class="b">POO e Streams</span></div>
-    </div>
-  </div>
-  <a href="#projetos" class="scroll-cue" aria-label="Rolar para os projetos"></a>
+<section aria-labelledby="titulo" class="hero">
+<div aria-hidden="true" class="hero-bg"><i class="orb o1"></i><i class="orb o2"></i></div>
+<div class="hero-grid">
+<div>
+<p class="status"><i aria-hidden="true"></i>Disponível para projetos<span aria-hidden="true" class="clock" id="clock"></span></p>
+<h1 id="titulo"><span class="ln" style="--l:0"><span>Davi</span></span><span class="ln" style="--l:1"><span>Tavares</span></span></h1>
+<p class="hero-lead">Cuido da parte que ninguém vê e que faz tudo funcionar: APIs, regras de negócio e dados. Escrevo em <strong>Java e Spring Boot</strong>, guardo no <strong>PostgreSQL</strong> e, quando preciso, monto a tela em <strong>React</strong>.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#projetos">Ver projetos</a>
+<a class="btn btn-ghost" href="curriculo.html"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>Currículo</a>
+<div class="social">
+<a aria-label="GitHub" href="https://github.com/bessa2121" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/in/davi-tavares-038b472a5/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+<a aria-label="Instagram" href="https://www.instagram.com/tavaresz.dev/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg></a>
+</div>
+</div>
+</div>
+<div aria-label="Diagrama: Davi Tavares ao centro, conectado a React, Spring Boot, MySQL e Java. Passe o mouse nos blocos para ver o que faço com cada um." class="arch" role="group">
+<div aria-hidden="true" class="radar"><i style="--r:0"></i><i style="--r:1"></i><i style="--r:2"></i></div>
+<svg aria-hidden="true" class="arch-lines" viewbox="0 0 100 100">
+<path class="wire w0" d="M28 32 H15 V11" pathlength="1" style="--i:0"></path>
+<path class="wire w1" d="M72 32 H85 V11" pathlength="1" style="--i:1"></path>
+<path class="wire w2" d="M28 68 H15 V89" pathlength="1" style="--i:2"></path>
+<path class="wire w3" d="M72 68 H85 V89" pathlength="1" style="--i:3"></path>
+<circle class="joint" cx="28" cy="32" r="1" style="--i:0"></circle><circle class="joint" cx="15" cy="11" r="1" style="--i:0"></circle>
+<circle class="joint" cx="72" cy="32" r="1" style="--i:1"></circle><circle class="joint" cx="85" cy="11" r="1" style="--i:1"></circle>
+<circle class="joint" cx="28" cy="68" r="1" style="--i:2"></circle><circle class="joint" cx="15" cy="89" r="1" style="--i:2"></circle>
+<circle class="joint" cx="72" cy="68" r="1" style="--i:3"></circle><circle class="joint" cx="85" cy="89" r="1" style="--i:3"></circle>
+<circle class="packet" opacity="0" r=".85"><set attributename="opacity" begin="2.40s" to="1"></set><animatemotion begin="2.40s" dur="3.4s" path="M28 32 H15 V11" repeatcount="indefinite"></animatemotion></circle>
+<circle class="packet" opacity="0" r=".85"><set attributename="opacity" begin="3.25s" to="1"></set><animatemotion begin="3.25s" dur="3.4s" path="M72 32 H85 V11" repeatcount="indefinite"></animatemotion></circle>
+<circle class="packet" opacity="0" r=".85"><set attributename="opacity" begin="4.10s" to="1"></set><animatemotion begin="4.10s" dur="3.4s" path="M28 68 H15 V89" repeatcount="indefinite"></animatemotion></circle>
+<circle class="packet" opacity="0" r=".85"><set attributename="opacity" begin="4.95s" to="1"></set><animatemotion begin="4.95s" dur="3.4s" path="M72 68 H85 V89" repeatcount="indefinite"></animatemotion></circle>
+</svg>
+<figure class="arch-photo">
+<img alt="Retrato em preto e branco de Davi Tavares, com a mão no queixo" height="1126" src="assets/images/Foto.jpeg" width="900"/>
+<figcaption>davi.tavares / back-end</figcaption>
+</figure>
+<div class="node n-tl" style="--i:0" tabindex="0"><b><svg aria-hidden="true" viewbox="0 0 24 24"><g fill="none" stroke="#61DAFB" stroke-width="1.1"><ellipse cx="12" cy="12" rx="10" ry="4"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse></g><circle cx="12" cy="12" fill="#61DAFB" r="1.9"></circle></svg>React</b><span class="a">interface</span><span class="b">Hooks, TypeScript</span></div>
+<div class="node n-tr" style="--i:1" tabindex="0"><b><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#6DB33F" r="11"></circle><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"></path></svg>Spring Boot</b><span class="a">API REST</span><span class="b">REST e Security</span></div>
+<div class="node n-bl" style="--i:2" tabindex="0"><b><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="#336791" height="21" rx="6" width="21" x="1.5" y="1.5"></rect><text fill="#fff" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" x="12" y="16.2">Pg</text></svg>PostgreSQL</b><span class="a">dados</span><span class="b">modelagem e SQL</span></div>
+<div class="node n-br" style="--i:3" tabindex="0"><b><img alt="" height="16" loading="lazy" src="assets/images/technologies/Java.svg" width="16"/>Java</b><span class="a">núcleo</span><span class="b">POO e Streams</span></div>
+</div>
+</div>
+<a aria-label="Rolar para os projetos" class="scroll-cue" href="#projetos"></a>
 </section>
-
 <!-- ── SKILLS ───────────────────────────────────────────── -->
-<section class="skills" aria-label="Skills e tecnologias">
-  <div class="wrap">
-    <p class="path">~/skills</p>
-    <div class="plate skills-plate">
-      <div class="helix-stage" aria-hidden="true">
-        <div class="helix"><i class="rung" style="--i:0;--a:0deg"></i><i class="rung" style="--i:1;--a:45deg"></i><i class="rung" style="--i:2;--a:90deg"></i><i class="rung" style="--i:3;--a:135deg"></i><i class="rung" style="--i:4;--a:180deg"></i><i class="rung" style="--i:5;--a:225deg"></i><i class="rung" style="--i:6;--a:270deg"></i><i class="bd" style="--i:0.25;--a:11.25deg"></i><i class="bd" style="--i:0.25;--a:191.25deg"></i><i class="bd" style="--i:0.5;--a:22.50deg"></i><i class="bd" style="--i:0.5;--a:202.50deg"></i><i class="bd" style="--i:0.75;--a:33.75deg"></i><i class="bd" style="--i:0.75;--a:213.75deg"></i><i class="bd" style="--i:1.25;--a:56.25deg"></i><i class="bd" style="--i:1.25;--a:236.25deg"></i><i class="bd" style="--i:1.5;--a:67.50deg"></i><i class="bd" style="--i:1.5;--a:247.50deg"></i><i class="bd" style="--i:1.75;--a:78.75deg"></i><i class="bd" style="--i:1.75;--a:258.75deg"></i><i class="bd" style="--i:2.25;--a:101.25deg"></i><i class="bd" style="--i:2.25;--a:281.25deg"></i><i class="bd" style="--i:2.5;--a:112.50deg"></i><i class="bd" style="--i:2.5;--a:292.50deg"></i><i class="bd" style="--i:2.75;--a:123.75deg"></i><i class="bd" style="--i:2.75;--a:303.75deg"></i><i class="bd" style="--i:3.25;--a:146.25deg"></i><i class="bd" style="--i:3.25;--a:326.25deg"></i><i class="bd" style="--i:3.5;--a:157.50deg"></i><i class="bd" style="--i:3.5;--a:337.50deg"></i><i class="bd" style="--i:3.75;--a:168.75deg"></i><i class="bd" style="--i:3.75;--a:348.75deg"></i><i class="bd" style="--i:4.25;--a:191.25deg"></i><i class="bd" style="--i:4.25;--a:371.25deg"></i><i class="bd" style="--i:4.5;--a:202.50deg"></i><i class="bd" style="--i:4.5;--a:382.50deg"></i><i class="bd" style="--i:4.75;--a:213.75deg"></i><i class="bd" style="--i:4.75;--a:393.75deg"></i><i class="bd" style="--i:5.25;--a:236.25deg"></i><i class="bd" style="--i:5.25;--a:416.25deg"></i><i class="bd" style="--i:5.5;--a:247.50deg"></i><i class="bd" style="--i:5.5;--a:427.50deg"></i><i class="bd" style="--i:5.75;--a:258.75deg"></i><i class="bd" style="--i:5.75;--a:438.75deg"></i><div class="hn" style="--i:0;--a:0deg;--c:#ED8B00"><span class="tile"><img src="assets/images/technologies/Java.svg" alt="" width="34" height="34" loading="lazy"></span></div><div class="hn" style="--i:0;--a:180deg;--c:#F7DF1E"><span class="tile"><img src="assets/images/technologies/JS.svg" alt="" width="34" height="34" loading="lazy"></span></div><div class="hn" style="--i:1;--a:45deg;--c:#6DB33F"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6DB33F"/><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"/></svg></span></div><div class="hn" style="--i:1;--a:225deg;--c:#00A3C4"><span class="tile"><img src="assets/images/technologies/MySQL.svg" alt="" width="34" height="34" loading="lazy"></span></div><div class="hn" style="--i:2;--a:90deg;--c:#4D8CC9"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#336791"/><text x="12" y="16.2" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif">Pg</text></svg></span></div><div class="hn" style="--i:2;--a:270deg;--c:#FF9900"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="3.5" fill="#232F3E"/><text x="12" y="14.6" font-size="7.4" font-weight="700" text-anchor="middle" fill="#FF9900" font-family="Arial, sans-serif">aws</text></svg></span></div><div class="hn" style="--i:3;--a:135deg;--c:#61DAFB"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#61DAFB" stroke-width="1.1"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.9" fill="#61DAFB"/></svg></span></div><div class="hn" style="--i:3;--a:315deg;--c:#4B8BBE"><span class="tile"><img src="assets/images/technologies/Python.svg" alt="" width="34" height="34" loading="lazy"></span></div><div class="hn" style="--i:4;--a:180deg;--c:#F05033"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3" transform="rotate(45 12 12)" fill="#F05033"/><g stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M9.2 8v8M9.2 12h4.3a2 2 0 0 0 2-2V9"/></g><circle cx="9.2" cy="8" r="1.4" fill="#fff"/><circle cx="9.2" cy="16" r="1.4" fill="#fff"/><circle cx="15.5" cy="8.4" r="1.4" fill="#fff"/></svg></span></div><div class="hn" style="--i:4;--a:360deg;--c:#8892BF"><span class="tile"><img src="assets/images/technologies/PHP.svg" alt="" width="34" height="34" loading="lazy"></span></div><div class="hn" style="--i:5;--a:225deg;--c:#2496ED"><span class="tile"><img src="assets/images/technologies/Docker.svg" alt="" width="34" height="34" loading="lazy"></span></div><div class="hn" style="--i:5;--a:405deg;--c:#E34F26"><span class="tile"><img src="assets/images/technologies/HTML.svg" alt="" width="34" height="34" loading="lazy"></span></div><div class="hn" style="--i:6;--a:270deg;--c:#3178C6"><span class="tile"><img src="assets/images/technologies/TypeScript.svg" alt="" width="34" height="34" loading="lazy"></span></div><div class="hn" style="--i:6;--a:450deg;--c:#2D8FDD"><span class="tile"><img src="assets/images/technologies/CSS.svg" alt="" width="34" height="34" loading="lazy"></span></div></div>
-        <p class="helix-cap">meu DNA tech</p>
-      </div>
-      <ul class="skill-grid"><li style="--c:#ED8B00"><span class="ico"><img src="assets/images/technologies/Java.svg" alt="" width="34" height="34" loading="lazy"></span><b>Java</b></li><li style="--c:#6DB33F"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6DB33F"/><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"/></svg></span><b>Spring Boot</b></li><li style="--c:#4D8CC9"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#336791"/><text x="12" y="16.2" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif">Pg</text></svg></span><b>PostgreSQL</b></li><li style="--c:#61DAFB"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#61DAFB" stroke-width="1.1"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.9" fill="#61DAFB"/></svg></span><b>React</b></li><li style="--c:#3178C6"><span class="ico"><img src="assets/images/technologies/TypeScript.svg" alt="" width="34" height="34" loading="lazy"></span><b>TypeScript</b></li><li style="--c:#F7DF1E"><span class="ico"><img src="assets/images/technologies/JS.svg" alt="" width="34" height="34" loading="lazy"></span><b>JavaScript</b></li><li style="--c:#00A3C4"><span class="ico"><img src="assets/images/technologies/MySQL.svg" alt="" width="34" height="34" loading="lazy"></span><b>MySQL</b></li><li style="--c:#F05033"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3" transform="rotate(45 12 12)" fill="#F05033"/><g stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M9.2 8v8M9.2 12h4.3a2 2 0 0 0 2-2V9"/></g><circle cx="9.2" cy="8" r="1.4" fill="#fff"/><circle cx="9.2" cy="16" r="1.4" fill="#fff"/><circle cx="15.5" cy="8.4" r="1.4" fill="#fff"/></svg></span><b>Git e GitHub</b></li><li style="--c:#2496ED"><span class="ico"><img src="assets/images/technologies/Docker.svg" alt="" width="34" height="34" loading="lazy"></span><b>Docker</b></li><li style="--c:#FF9900"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="3.5" fill="#232F3E"/><text x="12" y="14.6" font-size="7.4" font-weight="700" text-anchor="middle" fill="#FF9900" font-family="Arial, sans-serif">aws</text></svg></span><b>AWS</b></li><li style="--c:#4B8BBE"><span class="ico"><img src="assets/images/technologies/Python.svg" alt="" width="34" height="34" loading="lazy"></span><b>Python</b></li><li style="--c:#8892BF"><span class="ico"><img src="assets/images/technologies/PHP.svg" alt="" width="34" height="34" loading="lazy"></span><b>PHP</b></li><li style="--c:#E34F26"><span class="ico"><img src="assets/images/technologies/HTML.svg" alt="" width="34" height="34" loading="lazy"></span><b>HTML</b></li><li style="--c:#2D8FDD"><span class="ico"><img src="assets/images/technologies/CSS.svg" alt="" width="34" height="34" loading="lazy"></span><b>CSS</b></li></ul>
-    </div>
-  </div>
-</section>
-
+<section aria-labelledby="h-stack" class="section" id="stack"><div class="wrap"><div class="sec-head"><div><p class="path">~/stack</p><h2 id="h-stack">Stack</h2></div><p>O caminho de uma requisição. Em destaque, o que mais uso.</p></div><div class="ar"><div aria-label="Camadas" class="ar-flow" role="tablist"><button aria-selected="false" class="ar-n" data-k="ui" role="tab"><i>01</i><span><b>Interface</b><small>O que a pessoa usa</small></span></button><button aria-selected="true" class="ar-n" data-k="api" role="tab"><i>02</i><span><b>API e núcleo</b><small>Regras e contratos</small></span></button><button aria-selected="false" class="ar-n" data-k="db" role="tab"><i>03</i><span><b>Dados</b><small>Onde tudo fica guardado</small></span></button><button aria-selected="false" class="ar-n" data-k="ops" role="tab"><i>04</i><span><b>Infra</b><small>Onde roda e como se entrega</small></span></button><i aria-hidden="true" class="ar-dot"></i></div><div class="ar-view"><div class="ar-p" data-k="ui" hidden="" role="tabpanel"><div class="ar-ts"><button class="ar-t main" data-u="ConnectHub"><span><svg aria-hidden="true" viewbox="0 0 24 24"><g fill="none" stroke="#61DAFB" stroke-width="1.1"><ellipse cx="12" cy="12" rx="10" ry="4"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse></g><circle cx="12" cy="12" fill="#61DAFB" r="1.9"></circle></svg></span>React</button><button class="ar-t" data-u=""><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/TypeScript.svg" width="34"/></span>TypeScript</button><button class="ar-t" data-u="StartLine|ExpoCuca"><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/JS.svg" width="34"/></span>JavaScript</button><button class="ar-t" data-u="StartLine|ECOAI"><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/HTML.svg" width="34"/></span>HTML</button><button class="ar-t" data-u="StartLine"><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/CSS.svg" width="34"/></span>CSS</button></div><pre><code>fetch("/api/projetos")
+  .then(r =&gt; r.json())
+  .then(render);</code></pre><p class="ar-u">Usado em <span data-n="ConnectHub">ConnectHub</span><span data-n="StartLine">StartLine</span><span data-n="ExpoCuca">ExpoCuca</span><span data-n="ECOAI">ECOAI</span></p></div><div class="ar-p" data-k="api" role="tabpanel"><div class="ar-ts"><button class="ar-t main" data-u="StartLine|Warehouse"><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/Java.svg" width="34"/></span>Java</button><button class="ar-t" data-u="StartLine|Warehouse"><span><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#6DB33F" r="11"></circle><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"></path></svg></span>Spring Boot</button><button class="ar-t" data-u="Warehouse"><span><em>{ }</em></span>REST</button><button class="ar-t" data-u=""><span><em>SEC</em></span>Spring Security</button><button class="ar-t" data-u=""><span><em>JPA</em></span>Spring Data JPA</button><button class="ar-t" data-u=""><span><em>OOP</em></span>POO</button><button class="ar-t" data-u=""><span><em>λ</em></span>Streams</button><button class="ar-t" data-u=""><span><em>✓</em></span>JUnit</button><button class="ar-t" data-u="ECOAI"><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/Python.svg" width="34"/></span>Python</button><button class="ar-t" data-u="ExpoCuca"><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/PHP.svg" width="34"/></span>PHP</button><button class="ar-t" data-u="ConnectHub|Junta"><span><em>JS</em></span>Node.js</button></div><pre><code>@GetMapping("/projetos")
+public List&lt;Projeto&gt; listar() {
+  return service.listar();
+}</code></pre><p class="ar-u">Usado em <span data-n="StartLine">StartLine</span><span data-n="Warehouse">Warehouse</span><span data-n="ECOAI">ECOAI</span><span data-n="ExpoCuca">ExpoCuca</span><span data-n="ConnectHub">ConnectHub</span><span data-n="Junta">Junta</span></p></div><div class="ar-p" data-k="db" hidden="" role="tabpanel"><div class="ar-ts"><button class="ar-t main" data-u="ConnectHub"><span><em>Pg</em></span>PostgreSQL</button><button class="ar-t" data-u="StartLine|Warehouse"><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/MySQL.svg" width="34"/></span>MySQL</button><button class="ar-t" data-u=""><span><em>V1</em></span>Migrations</button></div><pre><code>SELECT nome, stack
+FROM projetos
+ORDER BY criado_em DESC;</code></pre><p class="ar-u">Usado em <span data-n="ConnectHub">ConnectHub</span><span data-n="StartLine">StartLine</span><span data-n="Warehouse">Warehouse</span></p></div><div class="ar-p" data-k="ops" hidden="" role="tabpanel"><div class="ar-ts"><button class="ar-t" data-u="Warehouse"><span><img alt="" height="34" loading="lazy" src="assets/images/technologies/Docker.svg" width="34"/></span>Docker</button><button class="ar-t" data-u=""><span><em>aws</em></span>AWS</button><button class="ar-t main" data-u="StartLine|ConnectHub|Junta|Warehouse|ExpoCuca|ECOAI"><span><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="#F05033" height="16.8" rx="3" transform="rotate(45 12 12)" width="16.8" x="3.6" y="3.6"></rect><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.5"><path d="M9.2 8v8M9.2 12h4.3a2 2 0 0 0 2-2V9"></path></g><circle cx="9.2" cy="8" fill="#fff" r="1.4"></circle><circle cx="9.2" cy="16" fill="#fff" r="1.4"></circle><circle cx="15.5" cy="8.4" fill="#fff" r="1.4"></circle></svg></span>Git e GitHub</button></div><pre><code>docker compose up -d
+git push origin main</code></pre><p class="ar-u">Usado em <span data-n="Warehouse">Warehouse</span><span data-n="StartLine">StartLine</span><span data-n="ConnectHub">ConnectHub</span><span data-n="Junta">Junta</span><span data-n="ExpoCuca">ExpoCuca</span><span data-n="ECOAI">ECOAI</span></p></div></div></div></div></section>
 <!-- ── NÚMEROS ──────────────────────────────────────────── -->
-<section class="stats" aria-label="Resumo em números">
-  <div class="wrap">
-    <p class="path">~/resumo</p>
-    <div class="plate">
-      <ul class="nums">
-        <li><b><span data-count="4">4</span></b><span>projetos no portfólio</span></li>
-        <li><b><span data-count="6">6</span></b><span>cursos e certificações</span></li>
-        <li><b><span data-count="4">4</span></b><span>participações em hackathons</span></li>
-        <li class="gold"><b>1<em>º</em></b><span>lugar no Hackathon Game On de Tecnologia</span></li>
-      </ul>
-    </div>
-  </div>
+<section aria-label="Resumo em números" class="stats">
+<div class="wrap">
+<p class="path">~/resumo</p>
+<div class="plate">
+<ul class="nums">
+<li><b><span data-count="6">6</span></b><span>projetos no portfólio</span></li>
+<li><b><span data-count="31">31</span></b><span>cursos e certificações</span></li>
+<li><b><span data-count="5">5</span></b><span>participações em hackathons</span></li>
+<li class="gold"><b>2<em>×</em></b><span>campeão: Camargo Hack e Game On</span></li>
+</ul>
+</div>
+</div>
 </section>
-
 <!-- ── PROJETOS ─────────────────────────────────────────── -->
-<section id="projetos" class="section" aria-labelledby="h-projetos">
-  <div class="wrap">
-    <header class="sec-head">
-      <div><p class="path">~/projetos</p><h2 id="h-projetos">Projetos</h2></div>
-      <p class="sec-lead">Coisas que construí, quebrei e consertei durante o curso, os bootcamps e o hackathon.</p>
-    </header>
-
-    <article class="featured">
-      <div class="xview" role="group" aria-label="Visão explodida do StartLine: interface, API em Spring Boot e banco de dados MySQL.">
-        <div class="x-scene">
-          <div class="x-plate x-db" style="--k:0" aria-hidden="true"><span>Banco de dados · MySQL</span></div>
-          <div class="x-plate x-api" style="--k:1" aria-hidden="true"><span>API · Spring Boot</span></div>
-          <div class="x-plate x-ui" style="--k:2">
-            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>startline / portal do colaborador</span></div>
-            <img src="assets/images/projects/startline.webp" width="1400" height="794" loading="lazy"
-               alt="Tela inicial do StartLine, com progresso de onboarding, menu lateral e atalhos para logs, trabalhos, cronograma e treinamento">
-            <span class="x-tag" aria-hidden="true">Interface · JS, HTML e CSS</span>
-          </div>
-          <i class="x-link" style="left:0;top:0" aria-hidden="true"></i><i class="x-link" style="left:100%;top:0" aria-hidden="true"></i>
-          <i class="x-link" style="left:0;top:100%" aria-hidden="true"></i><i class="x-link" style="left:100%;top:100%" aria-hidden="true"></i>
-        </div>
-      </div>
-      <div class="featured-body">
-        <h3>StartLine</h3>
-        <p class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>1º lugar no Hackathon Game On de Tecnologia</p>
-        <p>Portal de onboarding corporativo para novos colaboradores, criado em sete dias a partir de um caso real de primeiro emprego.</p>
-        <ul class="checks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Chat com o gerente e com IA</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Tarefas atribuídas e cronograma</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Logs de atividade e feedback estruturado</li>
-        </ul>
-        <ul class="tags" aria-label="Tecnologias"><li><span class="g"><img src="assets/images/technologies/Java.svg" alt="" width="15" height="15" loading="lazy"></span>Java</li><li><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6DB33F"/><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"/></svg></span>Spring Boot</li><li><span class="g"><img src="assets/images/technologies/MySQL.svg" alt="" width="15" height="15" loading="lazy"></span>MySQL</li><li><span class="g"><img src="assets/images/technologies/JS.svg" alt="" width="15" height="15" loading="lazy"></span>JavaScript</li><li><span class="g"><img src="assets/images/technologies/HTML.svg" alt="" width="15" height="15" loading="lazy"></span>HTML</li><li><span class="g"><img src="assets/images/technologies/CSS.svg" alt="" width="15" height="15" loading="lazy"></span>CSS</li></ul>
-        <a href="https://github.com/bessa2121/GameOnTech" class="repo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Ver no GitHub</a>
-      </div>
-    </article>
-
-    <div class="cards">
-        <article class="card">
-          <div class="card-media"><img src="assets/images/projects/microservicos.webp" width="800" height="400" loading="lazy" alt="Captura do projeto Warehouse &amp; Storefront"></div>
-          <div class="card-body">
-            <h3>Warehouse &amp; Storefront</h3>
-            <p>Arquitetura de microsserviços com Spring Boot, mensageria assíncrona e Docker Compose. Cada serviço tem sua API REST e seu próprio banco MySQL.</p>
-            <ul class="tags" aria-label="Tecnologias"><li><span class="g"><img src="assets/images/technologies/Java.svg" alt="" width="15" height="15" loading="lazy"></span>Java</li><li><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6DB33F"/><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"/></svg></span>Spring Boot</li><li><span class="g"><img src="assets/images/technologies/MySQL.svg" alt="" width="15" height="15" loading="lazy"></span>MySQL</li><li><span class="g"><img src="assets/images/technologies/Docker.svg" alt="" width="15" height="15" loading="lazy"></span>Docker</li></ul>
-            <a href="https://github.com/bessa2121/Microservi-os_DIO" class="repo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Ver repositório</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-media"><img src="assets/images/projects/expocuca.webp" width="800" height="400" loading="lazy" alt="Captura do jogo ExpoCuca, versão de Pac-Man"></div>
-          <div class="card-body">
-            <h3>ExpoCuca</h3>
-            <p>Escape Run inspirado em Pac-Man, com pontuação em tempo real, ranking dinâmico e painel de administração protegido por login.</p>
-            <ul class="tags" aria-label="Tecnologias"><li><span class="g"><img src="assets/images/technologies/PHP.svg" alt="" width="15" height="15" loading="lazy"></span>PHP</li><li><span class="g"><img src="assets/images/technologies/JS.svg" alt="" width="15" height="15" loading="lazy"></span>JavaScript</li></ul>
-            <a href="https://github.com/bessa2121/PACMAN" class="repo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Ver no GitHub</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-media"><img src="assets/images/projects/ecoai.webp" width="800" height="400" loading="lazy" alt="Captura do projeto ECOAI"></div>
-          <div class="card-body">
-            <h3>ECOAI</h3>
-            <p>IA que reconhece resíduos e indica pontos de coleta por geolocalização em tempo real, integrada à API do Google Maps.</p>
-            <ul class="tags" aria-label="Tecnologias"><li><span class="g"><img src="assets/images/technologies/Python.svg" alt="" width="15" height="15" loading="lazy"></span>Python</li><li><span class="g"><img src="assets/images/technologies/HTML.svg" alt="" width="15" height="15" loading="lazy"></span>HTML</li></ul>
-            <a href="https://github.com/bessa2121/eco-ia-projeto" class="repo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Ver no GitHub</a>
-          </div>
-        </article>
-    </div>
-
-    <p class="pj-more"><a href="https://github.com/bessa2121" class="btn btn-ghost" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Ver todos no GitHub</a></p>
-  </div>
+<section aria-labelledby="h-projetos" class="section" id="projetos">
+<div class="wrap">
+<header class="sec-head">
+<div><p class="path">~/projetos</p><h2 id="h-projetos">Projetos</h2></div>
+<p class="sec-lead">Coisas que construí, quebrei e consertei durante o curso, os bootcamps e o hackathon.</p>
+</header>
+<article class="featured">
+<div aria-label="Visão explodida do StartLine: interface, API em Spring Boot e banco de dados MySQL." class="xview" role="group">
+<div class="x-scene">
+<div aria-hidden="true" class="x-plate x-db" style="--k:0"><span>Banco de dados · MySQL</span></div>
+<div aria-hidden="true" class="x-plate x-api" style="--k:1"><span>API · Spring Boot</span></div>
+<div class="x-plate x-ui" style="--k:2">
+<div aria-hidden="true" class="chrome"><i></i><i></i><i></i><span>startline / portal do colaborador</span></div>
+<img alt="Tela inicial do StartLine, com progresso de onboarding, menu lateral e atalhos para logs, trabalhos, cronograma e treinamento" height="794" loading="lazy" src="assets/images/projects/startline.webp" width="1400"/>
+<span aria-hidden="true" class="x-tag">Interface · JS, HTML e CSS</span>
+</div>
+<i aria-hidden="true" class="x-link" style="left:0;top:0"></i><i aria-hidden="true" class="x-link" style="left:100%;top:0"></i>
+<i aria-hidden="true" class="x-link" style="left:0;top:100%"></i><i aria-hidden="true" class="x-link" style="left:100%;top:100%"></i>
+</div>
+</div>
+<div class="featured-body">
+<h3>StartLine</h3>
+<p class="award"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>1º lugar no Hackathon Game On de Tecnologia</p>
+<p>Portal de onboarding corporativo para novos colaboradores, criado em sete dias a partir de um caso real de primeiro emprego.</p>
+<ul class="checks">
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Chat com o gerente e com IA</li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Tarefas atribuídas e cronograma</li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Logs de atividade e feedback estruturado</li>
+</ul>
+<ul aria-label="Tecnologias" class="tags"><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/Java.svg" width="15"/></span>Java</li><li><span class="g"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#6DB33F" r="11"></circle><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"></path></svg></span>Spring Boot</li><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/MySQL.svg" width="15"/></span>MySQL</li><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/JS.svg" width="15"/></span>JavaScript</li><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/HTML.svg" width="15"/></span>HTML</li><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/CSS.svg" width="15"/></span>CSS</li></ul>
+<a class="repo" href="https://github.com/bessa2121/GameOnTech" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>Ver no GitHub</a>
+</div>
+</article>
+<div class="cards">
+<article class="card wide"><div class="card-media"><img alt="Telas do projeto ConnectHub" height="675" loading="lazy" src="assets/images/projects/connecthub.webp" width="1200"/></div><div class="card-body"><h3>ConnectHub</h3><p>Projetos e talentos dos alunos da ETEC Camargo Aranha: site, app em React Native com Expo e API em Node.js com PostgreSQL.</p><ul aria-label="Tecnologias" class="tags"><li>React Native</li><li>Expo</li><li>Node.js</li><li>PostgreSQL</li></ul><a class="repo" href="https://connecthub-frontend-mu.vercel.app/" rel="noopener" target="_blank">Abrir o site</a></div></article>
+<article class="card"><div class="card-media"><img alt="Telas do projeto Junta" height="675" loading="lazy" src="assets/images/projects/junta.webp" width="1200"/></div><div class="card-body"><h3>Junta</h3><p>App para marcar o rolê da turma: cada um marca os dias livres, sugere e vota em lugares. O teto de gastos só aparece como total, sem identificar ninguém. Feito em Node.js.</p><ul aria-label="Tecnologias" class="tags"><li>Node.js</li></ul><a class="repo" href="https://github.com/bessa2121/JuntaAmigos" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>Ver no GitHub</a></div></article>
+<article class="card">
+<div class="card-media"><img alt="Captura do projeto Warehouse &amp; Storefront" height="400" loading="lazy" src="assets/images/projects/microservicos.webp" width="800"/></div>
+<div class="card-body">
+<h3>Warehouse &amp; Storefront</h3>
+<p>Arquitetura de microsserviços com Spring Boot, mensageria assíncrona e Docker Compose. Cada serviço tem sua API REST e seu próprio banco MySQL.</p>
+<ul aria-label="Tecnologias" class="tags"><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/Java.svg" width="15"/></span>Java</li><li><span class="g"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#6DB33F" r="11"></circle><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"></path></svg></span>Spring Boot</li><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/MySQL.svg" width="15"/></span>MySQL</li><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/Docker.svg" width="15"/></span>Docker</li></ul>
+<a class="repo" href="https://github.com/bessa2121/Microservi-os_DIO" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>Ver no GitHub</a>
+</div>
+</article>
+<article class="card">
+<div class="card-media"><img alt="Captura do jogo ExpoCuca, versão de Pac-Man" height="400" loading="lazy" src="assets/images/projects/expocuca.webp" width="800"/></div>
+<div class="card-body">
+<h3>ExpoCuca</h3>
+<p>Escape Run inspirado em Pac-Man, com pontuação em tempo real, ranking dinâmico e painel de administração protegido por login.</p>
+<ul aria-label="Tecnologias" class="tags"><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/PHP.svg" width="15"/></span>PHP</li><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/JS.svg" width="15"/></span>JavaScript</li></ul>
+<a class="repo" href="https://github.com/bessa2121/PACMAN" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>Ver no GitHub</a>
+</div>
+</article>
+<article class="card">
+<div class="card-media"><img alt="Captura do projeto ECOAI" height="400" loading="lazy" src="assets/images/projects/ecoai.webp" width="800"/></div>
+<div class="card-body">
+<h3>ECOAI</h3>
+<p>IA que reconhece resíduos e indica pontos de coleta por geolocalização em tempo real, integrada à API do Google Maps.</p>
+<ul aria-label="Tecnologias" class="tags"><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/Python.svg" width="15"/></span>Python</li><li><span class="g"><img alt="" height="15" loading="lazy" src="assets/images/technologies/HTML.svg" width="15"/></span>HTML</li></ul>
+<a class="repo" href="https://github.com/bessa2121/eco-ia-projeto" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>Ver no GitHub</a>
+</div>
+</article>
+</div>
+<p class="pj-more"><a class="btn btn-ghost" href="https://github.com/bessa2121" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>Ver todos no GitHub</a></p>
+</div>
 </section>
-
 <!-- ── STACK ────────────────────────────────────────────── -->
-<section id="stack" class="section" aria-labelledby="h-stack">
-  <div class="wrap">
-    <header class="sec-head">
-      <div><p class="path">~/stack</p><h2 id="h-stack">Stack</h2></div>
-      <p class="sec-lead">Da tela ao banco de dados, do jeito que eu penso um sistema. Passe o mouse nas camadas.</p>
-    </header>
-
-    <div class="stack-grid">
-      <div class="iso" aria-hidden="true"><div class="iso-scene"><div class="slab" data-i="0" style="--k:4"><span>Interface</span></div><div class="slab" data-i="1" style="--k:3"><span>API</span></div><div class="slab" data-i="2" style="--k:2"><span>Núcleo</span></div><div class="slab" data-i="3" style="--k:1"><span>Dados</span></div><div class="slab" data-i="4" style="--k:0"><span>Infra</span></div></div></div>
-      <div>
-        <div class="layers">
-        <div class="layer" data-i="0" tabindex="0"><div class="layer-name"><h3>Interface</h3><p>O que a pessoa usa</p></div><ul class="tags" aria-label="Tecnologias"><li class="main"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#61DAFB" stroke-width="1.1"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.9" fill="#61DAFB"/></svg></span>React</li><li><span class="g"><img src="assets/images/technologies/TypeScript.svg" alt="" width="15" height="15" loading="lazy"></span>TypeScript</li><li><span class="g"><img src="assets/images/technologies/JS.svg" alt="" width="15" height="15" loading="lazy"></span>JavaScript</li><li><span class="g"><img src="assets/images/technologies/HTML.svg" alt="" width="15" height="15" loading="lazy"></span>HTML</li><li><span class="g"><img src="assets/images/technologies/CSS.svg" alt="" width="15" height="15" loading="lazy"></span>CSS</li></ul></div>
-        <div class="layer" data-i="1" tabindex="0"><div class="layer-name"><h3>API</h3><p>Regras e contratos</p></div><ul class="tags" aria-label="Tecnologias"><li class="main"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6DB33F"/><path d="M17.4 6.3c-.6.8-1.4 1.4-2.3 1.8-1.3-1-3.4-1-4.9.2-1.7 1.3-2.2 3.6-1.1 5.4.5.8 1.4 1.4 2.3 1.6-1.4.2-2.9-.3-3.8-1.4 1.6 2.4 4.9 3.1 7.3 1.5 2.4-1.6 3.5-4.9 2.5-7.5-.1-.2-.1-.5 0-.6z" fill="#fff"/></svg></span>Spring Boot</li><li><span class="g"><i></i></span>REST</li><li><span class="g"><i></i></span>Spring Security</li><li><span class="g"><i></i></span>Spring Data JPA</li></ul></div>
-        <div class="layer" data-i="2" tabindex="0"><div class="layer-name"><h3>Núcleo</h3><p>A lógica do sistema</p></div><ul class="tags" aria-label="Tecnologias"><li class="main"><span class="g"><img src="assets/images/technologies/Java.svg" alt="" width="15" height="15" loading="lazy"></span>Java</li><li><span class="g"><i></i></span>POO</li><li><span class="g"><i></i></span>Streams</li><li><span class="g"><i></i></span>JUnit</li></ul></div>
-        <div class="layer" data-i="3" tabindex="0"><div class="layer-name"><h3>Dados</h3><p>Onde tudo fica guardado</p></div><ul class="tags" aria-label="Tecnologias"><li class="main"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#336791"/><text x="12" y="16.2" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif">Pg</text></svg></span>PostgreSQL</li><li><span class="g"><img src="assets/images/technologies/MySQL.svg" alt="" width="15" height="15" loading="lazy"></span>MySQL</li><li><span class="g"><i></i></span>Migrations</li></ul></div>
-        <div class="layer" data-i="4" tabindex="0"><div class="layer-name"><h3>Infra</h3><p>Onde roda e como se entrega</p></div><ul class="tags" aria-label="Tecnologias"><li class="main"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3" transform="rotate(45 12 12)" fill="#F05033"/><g stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M9.2 8v8M9.2 12h4.3a2 2 0 0 0 2-2V9"/></g><circle cx="9.2" cy="8" r="1.4" fill="#fff"/><circle cx="9.2" cy="16" r="1.4" fill="#fff"/><circle cx="15.5" cy="8.4" r="1.4" fill="#fff"/></svg></span>Git e GitHub</li><li><span class="g"><img src="assets/images/technologies/Docker.svg" alt="" width="15" height="15" loading="lazy"></span>Docker</li><li><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="3.5" fill="#232F3E"/><text x="12" y="14.6" font-size="7.4" font-weight="700" text-anchor="middle" fill="#FF9900" font-family="Arial, sans-serif">aws</text></svg></span>AWS</li></ul></div>
-        </div>
-        <p class="stack-note"><i aria-hidden="true"></i>Em destaque, o que uso com mais frequência. Também já usei Python e PHP.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
+<section aria-labelledby="h-hack" class="section" id="hackathons"><div class="wrap"><div class="sec-head"><div><p class="path">~/hackathons</p><h2 id="h-hack">Hackathons</h2></div><p>Dois títulos e um vice-campeonato.</p></div><div class="hxg"><article class="hk hx gold"><button class="shot hx-img" data-full="assets/images/certificados/hack2.webp" data-title="Camargo Hack 2026"><img alt="Certificado: Camargo Hack 2026" loading="lazy" src="assets/images/certificados/hack2.webp"/><span>Ampliar certificado</span></button><div class="hx-body"><p class="hx-rank"><b>1º</b>Campeão</p><h3>Camargo Hack 2026</h3><p>Código do Futuro: soluções para problemas das ETECs usando tecnologia.</p><ul><li>ETEC Camargo Aranha</li><li>1 mês</li><li>40 h</li></ul></div></article><article class="hk hx gold"><button class="shot hx-img" data-full="assets/images/certificados/hack0.webp" data-title="Game On de Tecnologia"><img alt="Certificado: Game On de Tecnologia" loading="lazy" src="assets/images/certificados/hack0.webp"/><span>Ampliar certificado</span></button><div class="hx-body"><p class="hx-rank"><b>1º</b>Campeão</p><h3>Game On de Tecnologia</h3><p>Entre 25 participantes, criei o StartLine, um portal de onboarding.</p><ul><li>Se Liga By Mileto</li><li>7 dias</li><li>30 h</li></ul></div></article><article class="hk hx vice"><button class="shot hx-img" data-full="assets/images/certificados/eseg.webp" data-title="Experience ESEG"><img alt="Certificado: Experience ESEG" loading="lazy" src="assets/images/certificados/eseg.webp"/><span>Ampliar certificado</span></button><div class="hx-body"><p class="hx-rank"><b>2º</b>Vice-campeão</p><h3>Experience ESEG</h3><p>Hackathon da Faculdade ESEG, do Grupo Etapa.</p><ul><li>Faculdade ESEG</li><li>maio de 2026</li></ul></div></article></div><div class="hx-more"><button class="shot hx-mini" data-full="assets/images/certificados/hack1.webp" data-title="Game On Modo História"><img alt="" loading="lazy" src="assets/images/certificados/hack1.webp"/><span><b>Game On Modo História</b><small>Finalista · 8 dias</small></span><i aria-hidden="true">↗</i></button><button class="shot hx-mini" data-full="assets/images/certificados/hack3.webp" data-title="Construindo o Futuro"><img alt="" loading="lazy" src="assets/images/certificados/hack3.webp"/><span><b>Construindo o Futuro</b><small>Participante · u-Shar, 2024</small></span><i aria-hidden="true">↗</i></button></div></div></section>
 <!-- ── SOBRE ────────────────────────────────────────────── -->
-<section id="sobre" class="section" aria-labelledby="h-sobre">
-  <div class="wrap">
-    <header class="sec-head">
-      <div><p class="path">~/sobre</p><h2 id="h-sobre">Sobre</h2></div>
-    </header>
-
-    <div class="about-grid">
-      <div class="about-text">
-        <p>Gosto de esportes e de tecnologia. Meu primeiro “Hello World” foi há dois anos, em Portugol, e hoje o meu foco é Java e Spring Boot.</p>
-        <p>Curso Desenvolvimento de Sistemas na <strong>ETEC Prof. Camargo Aranha</strong> e fiz bootcamps com CI&amp;T, Almaviva e Riachuelo pela DIO. Participei de 4 hackathons e, em 2026, fui campeão do Hackathon Game On de Tecnologia, onde criei o StartLine em sete dias.</p>
-        <ul class="langs" aria-label="Idiomas"><li>Inglês avançado</li><li>Espanhol básico</li></ul>
-        <p class="about-cta"><a href="curriculo.html" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Ver currículo completo</a></p>
-        <div class="globe-wrap" aria-hidden="true">
-          <div class="globe"><div class="globe-tilt"><div class="globe-spin"><i class="m" style="--a:0deg"></i><i class="m" style="--a:30deg"></i><i class="m" style="--a:60deg"></i><i class="m" style="--a:90deg"></i><i class="m" style="--a:120deg"></i><i class="m" style="--a:150deg"></i><i class="p" style="--w:1;--y:0"></i><i class="p" style="--w:0.866;--y:-0.5"></i><i class="p" style="--w:0.866;--y:0.5"></i><i class="p" style="--w:0.5;--y:-0.866"></i><i class="p" style="--w:0.5;--y:0.866"></i><b class="dot" style="--lo:-70deg;--la:-40deg"></b><b class="dot" style="--lo:20deg;--la:-50deg"></b><b class="dot" style="--lo:100deg;--la:10deg"></b><b class="dot" style="--lo:-120deg;--la:-15deg"></b><b class="dot" style="--lo:160deg;--la:40deg"></b><b class="dot" style="--lo:-20deg;--la:25deg"></b><b class="dot pin" style="--lo:46deg;--la:-23.5deg"></b></div></div></div>
-          <p class="globe-cap"><b>São Paulo, SP</b><span>23°33′S 46°38′O</span></p>
-        </div>
-      </div>
-
-      <div>
-        <div class="tl-block">
-          <h3>Formação</h3>
-          <p class="tl-cmd" aria-hidden="true"><i>$</i> git log --oneline</p>
-          <ol class="tl">
-          <li>
-            <time>2024 - 2026</time>
-            <h4>Desenvolvimento de Sistemas</h4>
-            <p class="org">ETEC Prof. Camargo Aranha, São Paulo</p>
-          </li>
-          </ol>
-        </div>
-        <div class="tl-block">
-          <h3>Cursos e certificações</h3>
-          <p class="tl-cmd" aria-hidden="true"><i>$</i> git log --graph</p>
-          <ol class="tl">
-          <li class="win">
-            <i class="branch" aria-hidden="true"></i>
-            <time>2026</time>
-            <h4>Hackathon Game On de Tecnologia<span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>1º lugar</span></h4>
-            <p class="org">Se Liga By Mileto, 7 dias, 30 horas</p><p>Primeiro lugar entre 25 participantes, com um portal de onboarding com IA generativa a partir de um caso real de primeiro emprego.</p>
-          </li>
-          <li>
-            <time>2026</time>
-            <h4>Backend com Java e AWS</h4>
-            <p class="org">CI&amp;T e Digital Innovation One</p><p>Microsserviços, APIs REST, cloud AWS e boas práticas de Java em ambiente corporativo.</p>
-          </li>
-          <li>
-            <time>2026</time>
-            <h4>Back-End com Java e QA</h4>
-            <p class="org">Almaviva e Digital Innovation One</p><p>Back-end, qualidade de software e testes automatizados com JUnit.</p>
-          </li>
-          <li>
-            <time>2026</time>
-            <h4>Certificações AWS Cloud</h4>
-            <p class="org">Digital Innovation One</p><p>Conceitos de cloud, infraestrutura, computação, armazenamento e banco de dados, e segurança na nuvem.</p>
-          </li>
-          <li>
-            <time>2025</time>
-            <h4>Primeiros Passos com Java</h4>
-            <p class="org">Riachuelo e Digital Innovation One</p><p>Orientação a objetos, APIs REST, banco de dados, testes unitários e Git.</p>
-          </li>
-          <li>
-            <time>Fev 2023</time>
-            <h4>Versionamento com Git e GitHub</h4>
-            <p class="org">Digital Innovation One, 2 horas</p>
-          </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </div>
+<section aria-labelledby="h-sobre" class="section" id="sobre">
+<div class="wrap">
+<header class="sec-head">
+<div><p class="path">~/sobre</p><h2 id="h-sobre">Sobre</h2></div>
+</header>
+<div class="about-grid">
+<div class="about-text">
+<p>Gosto de esportes e de tecnologia. Meu primeiro “Hello World” foi há dois anos, em Portugol, e hoje o meu foco é Java e Spring Boot.</p>
+<p>Curso Desenvolvimento de Sistemas na <strong>ETEC Prof. Camargo Aranha</strong> e fiz bootcamps com CI&amp;T, Almaviva e Riachuelo pela DIO. Participei de 5 hackathons: fui campeão do Camargo Hack e do Game On de Tecnologia, onde criei o StartLine, e vice no da ESEG.</p>
+<ul aria-label="Idiomas" class="langs"><li>Inglês avançado</li><li>Espanhol básico</li></ul>
+<p class="about-cta"><a class="btn btn-ghost" href="curriculo.html"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>Ver currículo completo</a></p><div class="term"><div class="term-bar"><i></i><i></i><i></i><span>davi@portfolio: ~</span></div><div class="term-body"><div style="--d:0"><p><b>$</b> cat foco.txt</p><p>Java, Spring Boot e APIs REST</p></div><div style="--d:1"><p><b>$</b> cat formacao.txt</p><p>Desenvolvimento de Sistemas, ETEC Camargo Aranha</p></div><div style="--d:2"><p><b>$</b> ls conquistas/</p><p>camargo-hack (1º)  game-on (1º)  eseg (2º)</p></div><div style="--d:3"><p><b>$</b> cat idiomas.txt</p><p>Inglês avançado, espanhol básico</p></div><div style="--d:4"><p><b>$</b> ./status.sh</p><p>● disponível para projetos</p></div><p><b>$</b> <u></u></p></div></div>
+</div>
+<div>
+<div class="tl-block">
+<h3>Formação</h3>
+<p aria-hidden="true" class="tl-cmd"><i>$</i> git log --oneline</p>
+<ol class="tl">
+<li>
+<time>2024 - 2026</time>
+<h4>Desenvolvimento de Sistemas</h4>
+<p class="org">ETEC Prof. Camargo Aranha, São Paulo</p>
+</li>
+</ol>
+</div>
+<div class="tl-block">
+<h3>Cursos e certificações</h3>
+<p aria-hidden="true" class="tl-cmd"><i>$</i> git log --graph</p>
+<ol class="tl">
+<li class="win"><i aria-hidden="true" class="branch"></i><time>2026</time><h4>Camargo Hack<span class="award">1º lugar</span></h4><p class="org">ETEC Camargo Aranha, 40 horas</p></li>
+<li><time>2026</time><h4>Experience ESEG<span class="award">2º lugar</span></h4><p class="org">Faculdade ESEG</p></li>
+<li class="win">
+<i aria-hidden="true" class="branch"></i>
+<time>2026</time>
+<h4>Hackathon Game On de Tecnologia<span class="award"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>1º lugar</span></h4>
+<p class="org">Se Liga By Mileto, 7 dias, 30 horas</p><p>Primeiro lugar entre 25 participantes, com um portal de onboarding com IA generativa a partir de um caso real de primeiro emprego.</p>
+</li>
+<li>
+<time>2026</time>
+<h4>Backend com Java e AWS</h4>
+<p class="org">CI&amp;T e Digital Innovation One</p><p>Microsserviços, APIs REST, cloud AWS e boas práticas de Java em ambiente corporativo.</p>
+</li>
+<li>
+<time>2026</time>
+<h4>Back-End com Java e QA</h4>
+<p class="org">Almaviva e Digital Innovation One</p><p>Back-end, qualidade de software e testes automatizados com JUnit.</p>
+</li>
+<li>
+<time>2026</time>
+<h4>Certificações AWS Cloud</h4>
+<p class="org">Digital Innovation One</p><p>Conceitos de cloud, infraestrutura, computação, armazenamento e banco de dados, e segurança na nuvem.</p>
+</li>
+<li>
+<time>2025</time>
+<h4>Primeiros Passos com Java</h4>
+<p class="org">Riachuelo e Digital Innovation One</p><p>Orientação a objetos, APIs REST, banco de dados, testes unitários e Git.</p>
+</li>
+<li>
+<time>Fev 2023</time>
+<h4>Versionamento com Git e GitHub</h4>
+<p class="org">Digital Innovation One, 2 horas</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- ── CONTATO ──────────────────────────────────────────── -->
-<section id="contato" class="section contact" aria-labelledby="h-contato">
-  <div class="wrap contact-grid">
-    <div>
-      <h2 id="h-contato">Vamos construir algo juntos?</h2>
-      <p class="contact-lead">Tem uma vaga, um projeto ou só uma dúvida de Java? Manda mensagem. Eu respondo.</p>
-      <a class="mail-link" href="mailto:dxrktavares3@gmail.com">dxrktavares3@gmail.com</a>
-      <div class="contact-links">
-        <a href="https://github.com/bessa2121" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>github.com/bessa2121</a>
-        <a href="https://www.linkedin.com/in/davi-tavares-038b472a5/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>linkedin.com/in/davi-tavares</a>
-        <a href="https://www.instagram.com/tavaresz.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>@tavaresz.dev</a>
-      </div>
-      <div class="chip-stage" aria-hidden="true">
-        <div class="chip-scene">
-          <div class="pcb">
-            <i class="trace h" style="left:0;width:30%;top:38%;--d:0s"></i><i class="trace h" style="left:0;width:30%;top:50%;--d:.8s"></i><i class="trace h" style="left:0;width:30%;top:62%;--d:1.6s"></i>
-            <i class="trace h rev" style="left:70%;width:30%;top:38%;--d:.4s"></i><i class="trace h rev" style="left:70%;width:30%;top:50%;--d:1.2s"></i><i class="trace h rev" style="left:70%;width:30%;top:62%;--d:2s"></i>
-            <i class="trace v" style="top:0;height:30%;left:38%;--d:.2s"></i><i class="trace v" style="top:0;height:30%;left:50%;--d:1s"></i><i class="trace v" style="top:0;height:30%;left:62%;--d:1.8s"></i>
-            <i class="trace v rev" style="top:70%;height:30%;left:38%;--d:.6s"></i><i class="trace v rev" style="top:70%;height:30%;left:50%;--d:1.4s"></i><i class="trace v rev" style="top:70%;height:30%;left:62%;--d:2.2s"></i>
-          </div>
-          <div class="chip-shadow"></div>
-          <div class="chip">
-            <i class="pins t"></i><i class="pins b"></i><i class="pins l"></i><i class="pins r"></i>
-            <span class="die">DT</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <form id="contact-form" class="form" novalidate>
-      <div class="form-row">
-        <div class="field">
-          <label for="nome">Nome</label>
-          <input id="nome" type="text" name="from_name" placeholder="Seu nome" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="email">E-mail</label>
-          <input id="email" type="email" name="from_email" placeholder="voce@exemplo.com" autocomplete="email" required>
-        </div>
-      </div>
-      <div class="field">
-        <label for="msg">Mensagem</label>
-        <textarea id="msg" name="message" rows="5" placeholder="Conte sobre o projeto ou a vaga" required></textarea>
-      </div>
-      <div class="req" aria-hidden="true">
-        <div class="req-head"><span><i>POST</i> <b>/contato</b></span><em id="req-status" class="idle">aguardando</em></div>
-        <pre><code>{
-  <span class="k">"nome"</span>: <span class="s">"<span id="rq-nome" class="ph">…</span>"</span>,
-  <span class="k">"email"</span>: <span class="s">"<span id="rq-email" class="ph">…</span>"</span>,
-  <span class="k">"mensagem"</span>: <span class="s">"<span id="rq-msg" class="ph">…</span>"</span>
+<section aria-labelledby="h-cert" class="section" id="certificados"><div class="wrap"><div class="sec-head"><div><p class="path">~/certificados</p><h2 id="h-cert">Em destaque</h2></div><a class="btn btn-ghost" href="certificados.html">Ver os 31 certificados</a></div><div class="vit"><button class="shot pane on" data-full="assets/images/certificados/c0.webp" data-title="Globant: Java &amp; Spring Boot AI Developer"><img alt="Certificado Globant: Java &amp; Spring Boot AI Developer" src="assets/images/certificados/c0.webp"/><span class="pn">Globant</span><span class="pt"><b>Java &amp; Spring Boot AI Developer</b><small>Globant e DIO, 56 h</small></span></button><button class="shot pane" data-full="assets/images/certificados/c1.webp" data-title="Itaú: Java com Inteligência Artificial"><img alt="Certificado Itaú: Java com Inteligência Artificial" src="assets/images/certificados/c1.webp"/><span class="pn">Itaú</span><span class="pt"><b>Java com Inteligência Artificial</b><small>Itaú e DIO, 45 h</small></span></button><button class="shot pane" data-full="assets/images/certificados/c9.webp" data-title="Bradesco: Java &amp; QA Developer"><img alt="Certificado Bradesco: Java &amp; QA Developer" src="assets/images/certificados/c9.webp"/><span class="pn">Bradesco</span><span class="pt"><b>Java &amp; QA Developer</b><small>PcD Tech Bradesco e DIO, 53 h</small></span></button><button class="shot pane" data-full="assets/images/certificados/c2.webp" data-title="Riachuelo: Primeiros Passos com Java"><img alt="Certificado Riachuelo: Primeiros Passos com Java" src="assets/images/certificados/c2.webp"/><span class="pn">Riachuelo</span><span class="pt"><b>Primeiros Passos com Java</b><small>Riachuelo e DIO</small></span></button><button class="shot pane" data-full="assets/images/certificados/c8.webp" data-title="Almaviva: Back-end com Java &amp; QA"><img alt="Certificado Almaviva: Back-end com Java &amp; QA" src="assets/images/certificados/c8.webp"/><span class="pn">Almaviva</span><span class="pt"><b>Back-end com Java &amp; QA</b><small>Almaviva e DIO, 64 h</small></span></button><button class="shot pane" data-full="assets/images/certificados/c13.webp" data-title="GFT: Fundamentos de Cloud com AWS"><img alt="Certificado GFT: Fundamentos de Cloud com AWS" src="assets/images/certificados/c13.webp"/><span class="pn">GFT</span><span class="pt"><b>Fundamentos de Cloud com AWS</b><small>GFT e DIO</small></span></button><button class="shot pane" data-full="assets/images/certificados/c21.webp" data-title="Lupo: Primeiros Passos com IA"><img alt="Certificado Lupo: Primeiros Passos com IA" src="assets/images/certificados/c21.webp"/><span class="pn">Lupo</span><span class="pt"><b>Primeiros Passos com IA</b><small>Lupo e DIO</small></span></button><button class="shot pane" data-full="assets/images/certificados/c3.webp" data-title="COMPETEC: COMPETEC: programação em Java"><img alt="Certificado COMPETEC: COMPETEC: programação em Java" src="assets/images/certificados/c3.webp"/><span class="pn">COMPETEC</span><span class="pt"><b>COMPETEC: programação em Java</b><small>EACH-USP, 20 h</small></span></button></div></div></section>
+<section aria-labelledby="h-contato" class="section contact" id="contato">
+<div class="wrap contact-grid">
+<div>
+<h2 id="h-contato">Vamos construir algo juntos?</h2>
+<p class="contact-lead">Tem uma vaga, um projeto ou só uma dúvida de Java? Manda mensagem. Eu respondo.</p>
+<a class="mail-link" href="mailto:dxrktavares3@gmail.com">dxrktavares3@gmail.com</a>
+<div class="contact-links">
+<a href="https://github.com/bessa2121" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>github.com/bessa2121</a>
+<a href="https://www.linkedin.com/in/davi-tavares-038b472a5/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>linkedin.com/in/davi-tavares</a>
+<a href="https://www.instagram.com/tavaresz.dev/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg>@tavaresz.dev</a>
+</div>
+<div aria-hidden="true" class="chip-stage">
+<div class="chip-scene">
+<div class="pcb">
+<i class="trace h" style="left:0;width:30%;top:38%;--d:0s"></i><i class="trace h" style="left:0;width:30%;top:50%;--d:.8s"></i><i class="trace h" style="left:0;width:30%;top:62%;--d:1.6s"></i>
+<i class="trace h rev" style="left:70%;width:30%;top:38%;--d:.4s"></i><i class="trace h rev" style="left:70%;width:30%;top:50%;--d:1.2s"></i><i class="trace h rev" style="left:70%;width:30%;top:62%;--d:2s"></i>
+<i class="trace v" style="top:0;height:30%;left:38%;--d:.2s"></i><i class="trace v" style="top:0;height:30%;left:50%;--d:1s"></i><i class="trace v" style="top:0;height:30%;left:62%;--d:1.8s"></i>
+<i class="trace v rev" style="top:70%;height:30%;left:38%;--d:.6s"></i><i class="trace v rev" style="top:70%;height:30%;left:50%;--d:1.4s"></i><i class="trace v rev" style="top:70%;height:30%;left:62%;--d:2.2s"></i>
+</div>
+<div class="chip-shadow"></div>
+<div class="chip">
+<i class="pins t"></i><i class="pins b"></i><i class="pins l"></i><i class="pins r"></i>
+<span class="die">DT</span>
+</div>
+</div>
+</div>
+</div>
+<form class="form" id="contact-form" novalidate="">
+<div class="form-row">
+<div class="field">
+<label for="nome">Nome</label>
+<input autocomplete="name" id="nome" name="from_name" placeholder="Seu nome" required="" type="text"/>
+</div>
+<div class="field">
+<label for="email">E-mail</label>
+<input autocomplete="email" id="email" name="from_email" placeholder="voce@exemplo.com" required="" type="email"/>
+</div>
+</div>
+<div class="field">
+<label for="msg">Mensagem</label>
+<textarea id="msg" name="message" placeholder="Conte sobre o projeto ou a vaga" required="" rows="5"></textarea>
+</div>
+<div aria-hidden="true" class="req">
+<div class="req-head"><span><i>POST</i> <b>/contato</b></span><em class="idle" id="req-status">aguardando</em></div>
+<pre><code>{
+  <span class="k">"nome"</span>: <span class="s">"<span class="ph" id="rq-nome">…</span>"</span>,
+  <span class="k">"email"</span>: <span class="s">"<span class="ph" id="rq-email">…</span>"</span>,
+  <span class="k">"mensagem"</span>: <span class="s">"<span class="ph" id="rq-msg">…</span>"</span>
 }</code></pre>
-      </div>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" id="form-btn" class="btn btn-primary">
-        <span id="btn-text">Enviar mensagem</span>
-        <svg id="btn-icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><svg id="btn-icon-spin" class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" hidden><path d="M21 12a9 9 0 11-6.2-8.55"/></svg>
-      </button>
-      <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
-    </form>
-  </div>
+</div>
+<input aria-hidden="true" autocomplete="off" class="hp" name="website" tabindex="-1" type="text"/>
+<button class="btn btn-primary" id="form-btn" type="submit">
+<span id="btn-text">Enviar mensagem</span>
+<svg aria-hidden="true" fill="none" id="btn-icon-send" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg><svg aria-hidden="true" class="spin" fill="none" hidden="" id="btn-icon-spin" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M21 12a9 9 0 11-6.2-8.55"></path></svg>
+</button>
+<p aria-live="polite" class="form-feedback" id="form-feedback" role="status"></p>
+</form>
+</div>
 </section>
-
 </main>
-
 <footer class="site-footer">
-  <div class="wrap">
-    <a href="index.html" class="logo"><span class="logo-mark">DT</span><span>Davi Tavares</span></a>
-    <p>© 2026 Davi Tavares · São Paulo, SP</p>
-  </div>
-  <div class="wordmark" aria-hidden="true">Davi Tavares</div>
+<div class="wrap">
+<a class="logo" href="index.html"><span class="logo-mark">DT</span><span>Davi Tavares</span></a>
+<p>© 2026 Davi Tavares · São Paulo, SP</p>
+</div>
+<div aria-hidden="true" class="wordmark">Davi Tavares</div>
 </footer>
-
+<dialog id="lb"><img alt=""/><p></p><form method="dialog"><button class="btn btn-ghost">Fechar</button></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script src="assets/js/scripts.js"></script>
-</body>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/stack.js"></script><script src="assets/js/lang.js"></script></body>
 </html>
