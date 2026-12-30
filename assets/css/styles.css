@@ -838,3 +838,6 @@ section.off *,section.off *::before,section.off *::after,footer.off *{animation-
 .term u{display:inline-block;width:8px;height:15px;vertical-align:middle;background:var(--accent);text-decoration:none;animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .term.run .term-body div{animation:tin .45s calc(var(--d)*.28s) both}@keyframes tin{from{opacity:0;transform:translateY(8px)}}
 .term .term-body p{font:inherit!important;letter-spacing:0;margin:0!important;color:var(--ink)}.term .term-body div p+p{color:var(--ink2)}
+
+/* capas 1200x675 aparecem inteiras, sem cortar a frase */
+.card .card-media img[width="1200"]{aspect-ratio:16/9}
